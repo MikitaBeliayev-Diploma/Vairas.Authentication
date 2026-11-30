@@ -21,7 +21,7 @@ public sealed class TokenService(AuthOptions options, SigningKeys keys, IPasswor
         if (grant != "client_credentials" || string.IsNullOrWhiteSpace(client) || client.Length > 128 || string.IsNullOrWhiteSpace(secret) || secret.Length > 256 || scope.Length > 4096)
             throw AuthErrors.Invalid();
         if (!options.WorkloadClients.TryGetValue(client, out var allowed)) { passwords.DummyVerify(secret); throw AuthErrors.Denied(); }
-        if (!passwords.Verify(allowed.SecretHash, secret)) throw AuthErrors.Denied();
+        if (!passwords.VerifyWorkload(client, allowed.SecretHash, secret)) throw AuthErrors.Denied();
         var scopes = scope.Split(' ', StringSplitOptions.RemoveEmptyEntries).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
         if (scopes.Length == 0 || scopes.Any(s => !allowed.Scopes.Contains(s, StringComparer.Ordinal) || !options.ScopeAudiences.ContainsKey(s)))
             throw new BadRequestException("INVALID_SCOPE", "The requested scopes are not permitted.");

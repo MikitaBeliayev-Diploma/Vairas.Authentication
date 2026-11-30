@@ -18,7 +18,7 @@ public sealed class TokenExchange(AuthOptions options, SigningKeys keys, IPasswo
         if (!options.Delegation.Enabled) throw Invalid("UNSUPPORTED_GRANT_TYPE");
         if (client.Length is < 1 or > 128 || secret.Length is < 1 or > 256 || subject.Length is < 1 or > 16384 || resource.Length > 2048 || scope.Length > 4096 || subjectType != ReadPreviewDelegation.AccessTokenType || requestedType is not (null or "") && requestedType != ReadPreviewDelegation.AccessTokenType || !Guid.TryParse(schoolId, out var school) || school == Guid.Empty) throw Invalid();
         if (!options.WorkloadClients.TryGetValue(client, out var credentials)) { passwords.DummyVerify(secret); throw AuthErrors.Denied(); }
-        if (!passwords.Verify(credentials.SecretHash, secret) || !credentials.AllowTokenExchange) throw AuthErrors.Denied();
+        if (!passwords.VerifyWorkload(client, credentials.SecretHash, secret) || !credentials.AllowTokenExchange) throw AuthErrors.Denied();
         if (client is not ("chat-backend" or "mcp-server")) throw Invalid();
         var scopes = scope.Split(' ', StringSplitOptions.RemoveEmptyEntries).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToArray();
         var execution = scopes.Length == 1 && new[] { "mcp.create_lesson_booking", "mcp.reschedule_lesson_booking" }.Contains(scopes[0], StringComparer.Ordinal);

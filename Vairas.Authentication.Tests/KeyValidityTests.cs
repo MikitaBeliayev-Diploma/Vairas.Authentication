@@ -70,7 +70,7 @@ public sealed class KeyValidityTests
     {
         options.WorkloadClients["test-client"] = new() { SecretHash = "synthetic-hash", Scopes = ["identity.validate"] };
         var passwords = new Mock<IPasswordHasher>();
-        passwords.Setup(p => p.Verify("synthetic-hash", "synthetic-secret")).Returns(true);
+        passwords.Setup(p => p.Verify("synthetic-hash", "synthetic-secret")).Returns(true); passwords.Setup(p => p.VerifyWorkload(It.IsAny<string>(), "synthetic-hash", "synthetic-secret")).Returns(true);
         var clock = new SigningTestClock(Start.AddHours(1));
         using var keys = new SigningKeys(options, clock);
         var issuer = new TokenService(options, keys, passwords.Object, clock);
