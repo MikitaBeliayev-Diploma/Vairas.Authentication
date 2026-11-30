@@ -52,7 +52,7 @@ dotnet test Vairas.Authentication.slnx          # Docker required for PostgreSQL
 ```
 
 Contract notes: [CONTRACT-NOTES.md](CONTRACT-NOTES.md). API exports: `api/`. Extended notes, validation reports and
-evidence: `../../Documentation/Backend/Vairas.Authentication/`.
+evidence: `../../Documentation/Communication/Api/authentication.openapi.yaml` (published contract) and `../../Documentation/Database/authentication/` (database).
 
 ## Tests and coverage
 
