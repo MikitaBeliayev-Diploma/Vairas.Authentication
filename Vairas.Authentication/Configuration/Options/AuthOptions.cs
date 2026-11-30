@@ -32,7 +32,6 @@ public sealed class AuthOptions
         ["profiles.binding.read"] = ["vairas-user-management-internal"],
         ["profiles.deactivate"] = ["vairas-user-management-internal"],
         ["profiles.bootstrap"] = ["vairas-user-management-internal"],
-        ["profiles.mcp.write"] = ["vairas-user-management-internal"],
         ["school.profile-provisioning"] = ["vairas-school-management-internal"],
         ["school.vehicle-authority.read"] = ["vairas-school-management-internal"],
         ["vehicles.eligibility.read"] = ["vairas-vehicle-management-internal"],
