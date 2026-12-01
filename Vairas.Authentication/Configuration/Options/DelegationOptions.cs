@@ -3,7 +3,8 @@ namespace Vairas.Authentication.Configuration.Options;
 
 public sealed class DelegationOptions
 {
-    public bool ConfirmedLessonActionsEnabled { get; set; }
+    /// <summary>Execution of actions a person confirmed in the assistant (AC-049). On by default; set false to switch the capability off.</summary>
+    public bool ConfirmedLessonActionsEnabled { get; set; } = true;
     public bool Enabled { get; set; }
     public string McpResource { get; set; } = "https://localhost:7900/mcp";
     public Dictionary<string, string> Resources { get; set; } = new(StringComparer.Ordinal)
