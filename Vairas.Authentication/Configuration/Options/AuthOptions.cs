@@ -1,5 +1,5 @@
 namespace Vairas.Authentication.Configuration.Options;
-
+
 
 public sealed class AuthOptions
 {
@@ -19,6 +19,7 @@ public sealed class AuthOptions
         ["chat.lesson-actions.authorize"] = ["vairas-chat-internal"],
         ["school.assistant.read"] = ["vairas-school-management-internal"],
         ["profiles.documents.read"] = ["vairas-user-management-internal"],
+        ["profiles.names.read"] = ["vairas-user-management-internal"],
         ["school.documents.read"] = ["vairas-school-management-internal"],
         ["learning.documents.read"] = ["vairas-learning-tracking-internal"],
         ["learning.documents.decide"] = ["vairas-learning-tracking-internal"],
