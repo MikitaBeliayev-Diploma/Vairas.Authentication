@@ -36,7 +36,11 @@ public sealed class TokenExchange(AuthOptions options, SigningKeys keys, IPasswo
             {
                 ValidateIssuer = true, ValidIssuer = options.Issuer, ValidateAudience = true, ValidAudience = client == "chat-backend" ? "vairas-chat" : policy.McpResource,
                 ValidateIssuerSigningKey = true, IssuerSigningKeys = keys.ValidationKeys, RequireSignedTokens = true, ValidAlgorithms = [SecurityAlgorithms.RsaSha256],
-                RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero
+                RequireExpirationTime = true, ValidateLifetime = true, ClockSkew = TimeSpan.Zero,
+                // R.32: strict expiry, but a subject token issued a moment ago is not refused because this clock is a
+                // little behind the issuer's (containers started together can briefly disagree about the time).
+                LifetimeValidator = (start, end, _, _) => end is DateTime e && e.ToUniversalTime() > clock.GetUtcNow().UtcDateTime &&
+                    (start is not DateTime s || s.ToUniversalTime() <= clock.GetUtcNow().UtcDateTime.AddSeconds(30))
             }, out var validated);
             source = (JwtSecurityToken)validated;
         }

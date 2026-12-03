@@ -60,6 +60,15 @@ public sealed partial class TokenExchangeTests
         }
         Business.ThrowsBusinessAsync(() => exchange.IssueAsync(client, secret, user, type, null, target, scope, school.ToString(), default));
     }
+    [Test]
+    public async Task A_subject_token_from_a_slightly_ahead_clock_is_accepted_but_not_one_far_ahead()
+    {
+        // R.32: right after a start the issuer's clock can be a few seconds ahead of this one; expiry stays strict.
+        var near = signer.Issue(identity, session, DateTimeOffset.UtcNow.AddSeconds(10), DateTimeOffset.UtcNow.AddMinutes(10));
+        Assert.That((await First(near)).AccessToken, Is.Not.Empty);
+        var far = signer.Issue(identity, session, DateTimeOffset.UtcNow.AddMinutes(2), DateTimeOffset.UtcNow.AddMinutes(10));
+        Business.ThrowsBusinessAsync(() => First(far));
+    }
     [TestCase("school")][TestCase("scope")][TestCase("owner")][TestCase("third-hop")]
     public async Task Second_hop_cannot_change_school_escalate_scope_or_extend_the_chain(string variant)
     {
