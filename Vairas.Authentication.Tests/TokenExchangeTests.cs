@@ -45,6 +45,18 @@ public sealed partial class TokenExchangeTests
         Assert.That(b.Audiences, Is.EqualTo(new[] { "vairas-school-management" })); Assert.That(second.AccessToken, Is.Not.EqualTo(first.AccessToken));
         Assert.That(b.Claims.Single(c => c.Type == "act").Value, Does.Contain("mcp-server").And.Contain("chat-backend")); Assert.That(b.ValidTo, Is.LessThanOrEqualTo(a.ValidTo));
     }
+    [Test]
+    public async Task School_resources_are_delegated_to_school_and_vehicle_owners_only()
+    {
+        var first = await First(scope: "mcp.context.read mcp.get_school_resources");
+        foreach (var owner in new[] { "school-management", "vehicle-management" })
+        {
+            var token = await exchange.IssueAsync("mcp-server", Secret, first.AccessToken, GrantType, GrantType, options.Delegation.Resources[owner], "mcp.get_school_resources", school.ToString(), default);
+            var jwt = new JwtSecurityTokenHandler().ReadJwtToken(token.AccessToken);
+            Assert.That(jwt.Audiences, Is.EqualTo(new[] { "vairas-" + owner })); Assert.That(jwt.Claims.Single(c => c.Type == "scope").Value, Is.EqualTo("mcp.get_school_resources"));
+        }
+        Business.ThrowsBusinessAsync(() => exchange.IssueAsync("mcp-server", Secret, first.AccessToken, GrantType, GrantType, options.Delegation.Resources["scheduling"], "mcp.get_school_resources", school.ToString(), default));
+    }
     [TestCase("disabled")][TestCase("secret")][TestCase("client")][TestCase("target")][TestCase("scope")][TestCase("type")][TestCase("expired")][TestCase("signature")][TestCase("revoked")]
     public void Invalid_initial_exchange_is_rejected(string variant)
     {

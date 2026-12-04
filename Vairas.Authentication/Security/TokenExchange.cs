@@ -25,7 +25,7 @@ public sealed class TokenExchange(AuthOptions options, SigningKeys keys, IPasswo
         if (execution ? !options.Delegation.ConfirmedLessonActionsEnabled : lessonAction is not null || scopes.Length == 0 || scopes.Except(ReadPreviewDelegation.Scopes, StringComparer.Ordinal).Any()) throw Invalid("INVALID_SCOPE");
         var policy = options.Delegation;
         static bool Https(string uri) => Uri.TryCreate(uri, UriKind.Absolute, out var parsed) && parsed.Scheme == "https" && parsed.UserInfo.Length == 0 && parsed.Query.Length == 0 && parsed.Fragment.Length == 0;
-        if (!Https(policy.McpResource) || policy.Resources.Count != 4 || policy.Resources.Any(p => !Https(p.Value) || ReadPreviewDelegation.ResourceScopes(p.Key).Length == 0) || policy.Resources.Values.Append(policy.McpResource).Distinct(StringComparer.Ordinal).Count() != 5) throw AuthErrors.Dependency();
+        if (!Https(policy.McpResource) || policy.Resources.Count != 5 || policy.Resources.Any(p => !Https(p.Value) || ReadPreviewDelegation.ResourceScopes(p.Key).Length == 0) || policy.Resources.Values.Append(policy.McpResource).Distinct(StringComparer.Ordinal).Count() != 6) throw AuthErrors.Dependency();
         var owner = policy.Resources.SingleOrDefault(p => p.Value == resource).Key;
         if (client == "chat-backend" ? resource != policy.McpResource : owner is null) throw Invalid("INVALID_TARGET");
         ClaimsPrincipal principal; JwtSecurityToken source;

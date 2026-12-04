@@ -10,6 +10,7 @@ public sealed class DelegationOptions
     public Dictionary<string, string> Resources { get; set; } = new(StringComparer.Ordinal)
     {
         ["user-management"] = "https://localhost:7001/", ["school-management"] = "https://localhost:7200/",
-        ["scheduling"] = "https://localhost:7300/", ["learning-tracking"] = "https://localhost:7500/"
+        ["scheduling"] = "https://localhost:7300/", ["learning-tracking"] = "https://localhost:7500/",
+        ["vehicle-management"] = "https://localhost:7400/"
     };
 }
