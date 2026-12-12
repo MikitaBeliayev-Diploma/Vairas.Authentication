@@ -14,7 +14,7 @@ using Microsoft.IdentityModel.Protocols;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using NUnit.Framework;
 using Vairas.Authentication.Business;
-using Vairas.UserManagement.Persistance.DataAccess;
+using Vairas.UserManagement.Persistence.DataAccess;
 using DependencyOptions = UserManagement::Vairas.UserManagement.Configuration.Options.DependencyOptions;
 using OutboxOptions = UserManagement::Vairas.UserManagement.Configuration.Options.OutboxOptions;
 using UserManagementProgram = UserManagement::Program;
