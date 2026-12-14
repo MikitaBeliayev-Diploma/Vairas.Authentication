@@ -32,7 +32,7 @@ public sealed class UserManagementFactory(string connection, HttpClient authenti
         {
             services.RemoveAll<DbContextOptions<VairasDbContext>>();
             services.RemoveAll<Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<VairasDbContext>>();
-            services.AddDbContext<VairasDbContext>(o => o.UseVairasPostgres(connection));
+            services.AddDbContext<VairasDbContext>(o => o.UseNpgsql(connection));
             services.Configure<DependencyOptions>(o =>
             {
                 o.AuthBaseUrl = "https://localhost:7100/"; o.TokenEndpoint = "https://localhost:7100/connect/token";

@@ -31,7 +31,7 @@ public sealed class InteroperabilityTests
         await env.StartAsync();
         var connections = await env.CreateSiblingDatabaseAsync();
         await env.PrepareSiblingDatabaseAsync(connections.Owner);
-        var options = new DbContextOptionsBuilder<VairasDbContext>(); options.UseVairasPostgres(connections.Owner);
+        var options = new DbContextOptionsBuilder<VairasDbContext>(); options.UseNpgsql(connections.Owner);
         await using (var db = new VairasDbContext(options.Options)) await db.Database.MigrateAsync();
         await env.GrantSiblingRuntimeAsync(connections.Owner);
         await using var factory = new UserManagementFactory(connections.Runtime, env.Client, env.WorkloadSecret);
