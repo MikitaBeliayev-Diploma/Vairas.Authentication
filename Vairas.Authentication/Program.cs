@@ -6,10 +6,15 @@ if (StartupCommands.TryRun(args))
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.AddJsonLogging();
 
-var connectionString = builder.Configuration.GetConnectionString(ConfigurationConstants.ConnectionStringName)
-    ?? throw new InvalidOperationException(
+// A missing or blank connection string stops the service at startup, not at the first query.
+var connectionString = builder.Configuration.GetConnectionString(ConfigurationConstants.ConnectionStringName);
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
         $"Connection string '{ConfigurationConstants.ConnectionStringName}' is not configured."
     );
+}
+
 builder.Services.AddBusiness().AddPersistence(connectionString).AddApi(builder.Configuration);
 
 var app = builder.Build();

@@ -77,6 +77,39 @@ public sealed class ServiceEndpointTests : IntegrationTestBase
         }
     }
 
+    // Development hosts validate the container when it is built: every registered service must be constructible
+    // and no singleton may hold a scoped service. The test host does not do this by default.
+    [Test]
+    public async Task ServiceContainerPassesBuildAndScopeValidation()
+    {
+        await using var factory = Env.Factory.WithWebHostBuilder(builder =>
+            builder.UseDefaultServiceProvider(options =>
+            {
+                options.ValidateOnBuild = true;
+                options.ValidateScopes = true;
+            })
+        );
+        using var client = TestEnvironment.CreateClient(factory);
+
+        using var response = await client.GetAsync("/health/ready");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    // The service refuses to start without a connection string instead of failing at the first query.
+    [TestCase("")]
+    [TestCase("   ")]
+    public void BlankConnectionStringStopsTheServiceAtStartup(string connection)
+    {
+        using var factory = Env.Factory.WithWebHostBuilder(builder =>
+            builder.UseSetting("ConnectionStrings:" + ConfigurationConstants.ConnectionStringName, connection)
+        );
+
+        var error = Assert.Catch(() => factory.CreateClient());
+
+        Assert.That(error!.ToString(), Does.Contain("is not configured"));
+    }
+
     [Test]
     public async Task LivenessDoesNotDependOnTheDatabaseOrTheKeys()
     {
