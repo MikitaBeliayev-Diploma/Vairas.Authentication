@@ -17,6 +17,14 @@ public interface IAuthTransaction
     Task<OidcRequest?> OidcAsync(string digest, CancellationToken ct);
     Task<ExternalIdentity?> ExternalAsync(string issuer, string subject, CancellationToken ct);
     Task<AuthOperation?> OperationAsync(Guid id, CancellationToken ct);
-    Task<RotationResult> RotateAsync(string oldDigest, Guid newId, string newDigest, Guid correlation, DateTimeOffset at, CancellationToken ct);
-    void Add<T>(T entity) where T : class;
+    Task<RotationResult> RotateAsync(
+        string oldDigest,
+        Guid newId,
+        string newDigest,
+        Guid correlation,
+        DateTimeOffset at,
+        CancellationToken ct
+    );
+    void Add<T>(T entity)
+        where T : class;
 }

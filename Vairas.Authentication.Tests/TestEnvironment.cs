@@ -40,6 +40,7 @@ public sealed class TestEnvironment(Dictionary<string, string?>? overrides = nul
     public FakeOidcHandler Oidc { get; } = new();
     public const string Password = "Valid passphrase 2026";
     public string WorkloadSecret { get; } = AuthPolicy.RandomSecret();
+
     public static AuditContext Audit() => new(Guid.NewGuid());
 
     public async Task StartAsync()
@@ -56,22 +57,52 @@ public sealed class TestEnvironment(Dictionary<string, string?>? overrides = nul
         ownerRole = "auth_owner_" + suffix;
         runtimeRole = "auth_runtime_" + suffix;
         var password = Convert.ToHexString(RandomNumberGenerator.GetBytes(24));
-        await SqlAsync(admin, $"CREATE ROLE {ownerRole} LOGIN PASSWORD '{password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS; CREATE ROLE {runtimeRole} LOGIN PASSWORD '{password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;");
+        await SqlAsync(
+            admin,
+            $"CREATE ROLE {ownerRole} LOGIN PASSWORD '{password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS; CREATE ROLE {runtimeRole} LOGIN PASSWORD '{password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+        );
         await SqlAsync(admin, $"CREATE DATABASE {database} OWNER {ownerRole}");
-        OwnerConnection = new NpgsqlConnectionStringBuilder(admin) { Database = database, Username = ownerRole, Password = password }.ConnectionString;
-        RuntimeConnection = new NpgsqlConnectionStringBuilder(admin) { Database = database, Username = runtimeRole, Password = password }.ConnectionString;
+        OwnerConnection = new NpgsqlConnectionStringBuilder(admin)
+        {
+            Database = database,
+            Username = ownerRole,
+            Password = password,
+        }.ConnectionString;
+        RuntimeConnection = new NpgsqlConnectionStringBuilder(admin)
+        {
+            Database = database,
+            Username = runtimeRole,
+            Password = password,
+        }.ConnectionString;
         var prepare = await File.ReadAllTextAsync(Path.Combine(Root, "database", "prepare-schema.sql"));
-        await SqlAsync(new NpgsqlConnectionStringBuilder(admin) { Database = database }.ConnectionString,
-            prepare.Replace("v_authentication_migration", ownerRole));
-        await using (var db = OwnerDb()) await db.Database.MigrateAsync();
+        await SqlAsync(
+            new NpgsqlConnectionStringBuilder(admin) { Database = database }.ConnectionString,
+            prepare.Replace("v_authentication_migration", ownerRole)
+        );
+        await using (var db = OwnerDb())
+        {
+            await db.Database.MigrateAsync();
+        }
+
         var grants = await File.ReadAllTextAsync(Path.Combine(Root, "database", "runtime-grants.sql"));
-        await SqlAsync(OwnerConnection, grants.Replace("v_authentication_runtime", runtimeRole).Replace("v_authentication_migration", ownerRole));
+        await SqlAsync(
+            OwnerConnection,
+            grants.Replace("v_authentication_runtime", runtimeRole).Replace("v_authentication_migration", ownerRole)
+        );
         Directory.CreateDirectory(Temp);
         var certificatePath = Path.Combine(Temp, "signing.pfx");
         using (var rsa = RSA.Create(2048))
         {
-            var request = new CertificateRequest("CN=Vairas-Test", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
-            using var certificate = request.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-1), DateTimeOffset.UtcNow.AddDays(2));
+            var request = new CertificateRequest(
+                "CN=Vairas-Test",
+                rsa,
+                HashAlgorithmName.SHA256,
+                RSASignaturePadding.Pkcs1
+            );
+            using var certificate = request.CreateSelfSigned(
+                DateTimeOffset.UtcNow.AddDays(-1),
+                DateTimeOffset.UtcNow.AddDays(2)
+            );
             await File.WriteAllBytesAsync(certificatePath, certificate.Export(X509ContentType.Pfx, "test-only"));
         }
         using var hasher = new PasswordHasher();
@@ -97,27 +128,45 @@ public sealed class TestEnvironment(Dictionary<string, string?>? overrides = nul
             ["Smtp:Sender"] = "auth@example.test",
             ["Smtp:ChallengePage"] = "https://frontend.test/auth/challenge",
             ["Smtp:WorkerEnabled"] = "false",
-            ["RateLimits:RequestsPerMinute"] = "10000"
+            ["RateLimits:RequestsPerMinute"] = "10000",
         };
-        if (overrides is not null) foreach (var pair in overrides) config[pair.Key] = pair.Value;
+        if (overrides is not null)
+        {
+            foreach (var pair in overrides)
+            {
+                config[pair.Key] = pair.Value;
+            }
+        }
+
         Factory = new(config, Oidc);
         Client = Factory.CreateClient(new() { BaseAddress = new Uri("https://localhost:7100"), HandleCookies = false });
     }
+
     public static string Root => Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../.."));
-    public AuthDbContext OwnerDb() => new(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(OwnerConnection).Options);
+
+    public AuthDbContext OwnerDb() =>
+        new(new DbContextOptionsBuilder<AuthDbContext>().UseNpgsql(OwnerConnection).Options);
+
     public async Task<T> Call<T>(Func<IAuthenticationService, Task<T>> action)
     {
         using var scope = Factory.Services.CreateScope();
         return await action(scope.ServiceProvider.GetRequiredService<IAuthenticationService>());
     }
+
     public async Task<ChallengeMail> MailAsync(string email, string purpose = "VerifyEmail")
     {
         await using var db = OwnerDb();
-        var row = await (from c in db.Set<AccountChallenge>() join d in db.Set<ChallengeDelivery>() on c.ChallengeId equals d.ChallengeId
-                         where c.LoginEmail == email && c.Purpose == purpose && c.InvalidatedAt == null && c.ConsumedAt == null
-                         select d).SingleAsync();
-        return JsonSerializer.Deserialize<ChallengeMail>(Factory.Services.GetRequiredService<ISecretProtector>().Unprotect("mail", row.ProtectedPayload!))!;
+        var row = await (
+            from c in db.Set<AccountChallenge>()
+            join d in db.Set<ChallengeDelivery>() on c.ChallengeId equals d.ChallengeId
+            where c.LoginEmail == email && c.Purpose == purpose && c.InvalidatedAt == null && c.ConsumedAt == null
+            select d
+        ).SingleAsync();
+        return JsonSerializer.Deserialize<ChallengeMail>(
+            Factory.Services.GetRequiredService<ISecretProtector>().Unprotect("mail", row.ProtectedPayload!)
+        )!;
     }
+
     public async Task<(string Email, TokenPair Pair)> UserAsync()
     {
         var email = Guid.NewGuid().ToString("N") + "@example.test";
@@ -126,52 +175,93 @@ public sealed class TestEnvironment(Dictionary<string, string?>? overrides = nul
         await Call(s => s.CompleteAsync(new(mail.Token, null), Audit(), default));
         return (email, await Call(s => s.LoginAsync(new(email, Password), Audit(), default)));
     }
+
     public async Task<string> WorkloadTokenAsync(string client = "user-management", string scope = "identity.validate")
     {
-        using var response = await Client.PostAsync("/connect/token", new FormUrlEncodedContent(new Dictionary<string, string>
-        { ["grant_type"] = "client_credentials", ["client_id"] = client, ["client_secret"] = WorkloadSecret, ["scope"] = scope }));
+        using var response = await Client.PostAsync(
+            "/connect/token",
+            new FormUrlEncodedContent(
+                new Dictionary<string, string>
+                {
+                    ["grant_type"] = "client_credentials",
+                    ["client_id"] = client,
+                    ["client_secret"] = WorkloadSecret,
+                    ["scope"] = scope,
+                }
+            )
+        );
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK), await response.Content.ReadAsStringAsync());
         return (await response.Content.ReadFromJsonAsync<WorkloadTokenResponse>())!.AccessToken;
     }
+
     public static async Task SqlAsync(string connection, string sql)
     {
-        await using var db = new NpgsqlConnection(connection); await db.OpenAsync();
-        await using var command = new NpgsqlCommand(sql, db); await command.ExecuteNonQueryAsync();
+        await using var db = new NpgsqlConnection(connection);
+        await db.OpenAsync();
+        await using var command = new NpgsqlCommand(sql, db);
+        await command.ExecuteNonQueryAsync();
     }
+
     public async Task<(string Owner, string Runtime)> CreateSiblingDatabaseAsync()
     {
         var name = "um_test_" + Guid.NewGuid().ToString("N");
         await SqlAsync(admin, $"CREATE DATABASE {name} OWNER {ownerRole}");
         siblingDatabases.Add(name);
-        return (new NpgsqlConnectionStringBuilder(OwnerConnection) { Database = name }.ConnectionString,
-            new NpgsqlConnectionStringBuilder(RuntimeConnection) { Database = name }.ConnectionString);
+        return (
+            new NpgsqlConnectionStringBuilder(OwnerConnection) { Database = name }.ConnectionString,
+            new NpgsqlConnectionStringBuilder(RuntimeConnection) { Database = name }.ConnectionString
+        );
     }
+
     public async Task PrepareSiblingDatabaseAsync(string ownerConnection)
     {
-        var prepare = await File.ReadAllTextAsync(Path.Combine(Root, "../Vairas.UserManagement/database/prepare-schema.sql"));
+        var prepare = await File.ReadAllTextAsync(
+            Path.Combine(Root, "../Vairas.UserManagement/database/prepare-schema.sql")
+        );
         var databaseName = new NpgsqlConnectionStringBuilder(ownerConnection).Database;
-        await SqlAsync(new NpgsqlConnectionStringBuilder(admin) { Database = databaseName }.ConnectionString,
-            prepare.Replace("v_user_management_migration", ownerRole));
+        await SqlAsync(
+            new NpgsqlConnectionStringBuilder(admin) { Database = databaseName }.ConnectionString,
+            prepare.Replace("v_user_management_migration", ownerRole)
+        );
     }
+
     public async Task GrantSiblingRuntimeAsync(string ownerConnection)
     {
-        var grants = await File.ReadAllTextAsync(Path.Combine(Root, "../Vairas.UserManagement/database/database-roles.sql"));
-        await SqlAsync(ownerConnection, grants.Replace("v_user_management_runtime", runtimeRole).Replace("v_user_management_migration", ownerRole));
+        var grants = await File.ReadAllTextAsync(
+            Path.Combine(Root, "../Vairas.UserManagement/database/database-roles.sql")
+        );
+        await SqlAsync(
+            ownerConnection,
+            grants.Replace("v_user_management_runtime", runtimeRole).Replace("v_user_management_migration", ownerRole)
+        );
     }
+
     public Task GrantRuntimeOwnerMembershipAsync() => SqlAsync(admin, $"GRANT {ownerRole} TO {runtimeRole}");
+
     public async ValueTask DisposeAsync()
     {
         Client?.Dispose();
-        if (Factory is not null) await Factory.DisposeAsync();
+        if (Factory is not null)
+        {
+            await Factory.DisposeAsync();
+        }
+
         Oidc.Dispose();
         NpgsqlConnection.ClearAllPools();
         if (admin.Length != 0 && database.Length != 0)
         {
-            foreach (var sibling in siblingDatabases) await SqlAsync(admin, $"DROP DATABASE IF EXISTS {sibling} WITH (FORCE)");
+            foreach (var sibling in siblingDatabases)
+            {
+                await SqlAsync(admin, $"DROP DATABASE IF EXISTS {sibling} WITH (FORCE)");
+            }
+
             await SqlAsync(admin, $"DROP DATABASE IF EXISTS {database} WITH (FORCE)");
             await SqlAsync(admin, $"DROP ROLE IF EXISTS {runtimeRole}; DROP ROLE IF EXISTS {ownerRole};");
         }
-        if (container is not null) await container.DisposeAsync();
+        if (container is not null)
+        {
+            await container.DisposeAsync();
+        }
         // Certificate/key files are synthetic test artifacts retained in the reported temp directory.
     }
 }

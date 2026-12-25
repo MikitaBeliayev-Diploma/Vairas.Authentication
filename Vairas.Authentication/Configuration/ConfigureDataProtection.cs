@@ -9,18 +9,34 @@ public static class ConfigureDataProtection
 {
     public static IServiceCollection AddSecretProtection(this IServiceCollection services)
     {
-    services.AddSingleton<IDataProtectionProvider>(p =>
-    {
-        var protection = p.GetRequiredService<ProtectionOptions>();
-        return DataProtectionProvider.Create(new DirectoryInfo(protection.KeyRingPath), dataProtection =>
+        services.AddSingleton<IDataProtectionProvider>(p =>
         {
-            dataProtection.SetApplicationName("Vairas.Authentication");
-            if (!string.IsNullOrEmpty(protection.CertificatePath))
-                dataProtection.ProtectKeysWithCertificate(X509CertificateLoader.LoadPkcs12FromFile(protection.CertificatePath, protection.CertificatePassword, X509KeyStorageFlags.EphemeralKeySet));
-            else if (OperatingSystem.IsWindows()) dataProtection.ProtectKeysWithDpapi();
-            else throw new InvalidOperationException("Non-Windows hosts require an explicit key-ring encryption certificate.");
+            var protection = p.GetRequiredService<ProtectionOptions>();
+            return DataProtectionProvider.Create(new DirectoryInfo(protection.KeyRingPath), dataProtection =>
+            {
+                dataProtection.SetApplicationName("Vairas.Authentication");
+                if (!string.IsNullOrEmpty(protection.CertificatePath))
+                {
+                    dataProtection.ProtectKeysWithCertificate(
+                        X509CertificateLoader.LoadPkcs12FromFile(
+                            protection.CertificatePath,
+                            protection.CertificatePassword,
+                            X509KeyStorageFlags.EphemeralKeySet
+                        )
+                    );
+                }
+                else if (OperatingSystem.IsWindows())
+                {
+                    dataProtection.ProtectKeysWithDpapi();
+                }
+                else
+                {
+                    throw new InvalidOperationException(
+                        "Non-Windows hosts require an explicit key-ring encryption certificate."
+                    );
+                }
+            });
         });
-    });
         return services;
     }
 }

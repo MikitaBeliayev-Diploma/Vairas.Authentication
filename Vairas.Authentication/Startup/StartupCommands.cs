@@ -9,10 +9,16 @@ public static class StartupCommands
     public static bool TryRun(string[] args)
     {
         if (args is not ["hash-secret"])
+        {
             return false;
+        }
+
         var secret = Console.ReadLine();
         if (secret is null || secret.Length is < 32 or > 256)
+        {
             throw new ArgumentException("Supply a 32-256 character workload secret on stdin.");
+        }
+
         using var hasher = new PasswordHasher();
         Console.WriteLine(hasher.Hash(secret));
         return true;

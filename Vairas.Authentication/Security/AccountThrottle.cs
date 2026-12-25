@@ -10,9 +10,12 @@ public sealed class AccountThrottle(TimeProvider clock) : IAccountThrottle, IDis
     private readonly MemoryCache cache = new(new MemoryCacheOptions { SizeLimit = 10000 });
     private readonly byte[] key = RandomNumberGenerator.GetBytes(32);
     private readonly object gate = new();
+
     public void Check(string normalizedEmail, string operation)
     {
-        var id = Convert.ToHexString(HMACSHA256.HashData(key, Encoding.UTF8.GetBytes(operation + ":" + normalizedEmail)));
+        var id = Convert.ToHexString(
+            HMACSHA256.HashData(key, Encoding.UTF8.GetBytes(operation + ":" + normalizedEmail))
+        );
         lock (gate)
         {
             var now = clock.GetUtcNow();
@@ -23,9 +26,22 @@ public sealed class AccountThrottle(TimeProvider clock) : IAccountThrottle, IDis
                 bucket = new(now.Add(window));
                 cache.Set(id, bucket, new MemoryCacheEntryOptions { AbsoluteExpiration = bucket.Until, Size = 1 });
             }
-            if (++bucket.Count > limit) throw new TooManyRequestsException("RATE_LIMITED", "Try again later.");
+            if (++bucket.Count > limit)
+            {
+                throw new TooManyRequestsException("RATE_LIMITED", "Try again later.");
+            }
         }
     }
-    private sealed class Bucket(DateTimeOffset until) { public DateTimeOffset Until { get; } = until; public int Count { get; set; } }
-    public void Dispose() { cache.Dispose(); CryptographicOperations.ZeroMemory(key); }
+
+    private sealed class Bucket(DateTimeOffset until)
+    {
+        public DateTimeOffset Until { get; } = until;
+        public int Count { get; set; }
+    }
+
+    public void Dispose()
+    {
+        cache.Dispose();
+        CryptographicOperations.ZeroMemory(key);
+    }
 }

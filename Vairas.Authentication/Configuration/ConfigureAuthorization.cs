@@ -9,10 +9,18 @@ public static class ConfigureAuthorization
     {
         services.AddAuthorization(options =>
         {
-            options.AddPolicy("IdentityValidate", policy => policy.AddAuthenticationSchemes("Workload")
-                .RequireAuthenticatedUser().AddRequirements(new WorkloadScope("identity.validate")));
-            options.AddPolicy("IdentityContactRead", policy => policy.AddAuthenticationSchemes("Workload")
-                .RequireAuthenticatedUser().AddRequirements(new WorkloadScope("identity.contact.read")));
+            options.AddPolicy("IdentityValidate", policy =>
+                policy
+                    .AddAuthenticationSchemes("Workload")
+                    .RequireAuthenticatedUser()
+                    .AddRequirements(new WorkloadScope("identity.validate"))
+            );
+            options.AddPolicy("IdentityContactRead", policy =>
+                policy
+                    .AddAuthenticationSchemes("Workload")
+                    .RequireAuthenticatedUser()
+                    .AddRequirements(new WorkloadScope("identity.contact.read"))
+            );
         });
         services.AddSingleton<IAuthorizationHandler, WorkloadScopeHandler>();
         return services;

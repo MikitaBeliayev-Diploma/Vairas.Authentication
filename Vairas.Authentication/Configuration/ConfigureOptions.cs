@@ -6,9 +6,15 @@ namespace Vairas.Authentication.Configuration;
 /// <summary>Binds and validates every strongly typed options section; invalid required settings fail at startup.</summary>
 public static class ConfigureOptions
 {
-    public static IServiceCollection AddAuthenticationOptions(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddAuthenticationOptions(
+        this IServiceCollection services,
+        IConfiguration configuration
+    )
     {
-        AddValidated<DatabaseOptions, DatabaseOptionsValidator>(services, configuration.GetSection("ConnectionStrings"));
+        AddValidated<DatabaseOptions, DatabaseOptionsValidator>(
+            services,
+            configuration.GetSection("ConnectionStrings")
+        );
         AddValidated<AuthOptions, AuthOptionsValidator>(services, configuration.GetSection("Authentication"));
         AddValidated<SmtpOptions, SmtpOptionsValidator>(services, configuration.GetSection("Smtp"));
         AddValidated<ProtectionOptions, ProtectionOptionsValidator>(services, configuration.GetSection("Protection"));

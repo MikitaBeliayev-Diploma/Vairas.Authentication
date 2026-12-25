@@ -9,8 +9,8 @@ using Moq;
 using NUnit.Framework;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Security;
 using Vairas.Authentication.Configuration.Options;
+using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.Tests;
 
@@ -27,7 +27,12 @@ public sealed class KeyValidityTests
         directory = Path.Combine(Path.GetTempPath(), "vairas-key-validity-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(directory);
         using var rsa = RSA.Create(2048);
-        var request = new CertificateRequest("CN=Vairas-Key-Validity-Test", rsa, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        var request = new CertificateRequest(
+            "CN=Vairas-Key-Validity-Test",
+            rsa,
+            HashAlgorithmName.SHA256,
+            RSASignaturePadding.Pkcs1
+        );
         using var certificate = request.CreateSelfSigned(Start, Start.AddDays(1));
         var path = Path.Combine(directory, "signing.pfx");
         File.WriteAllBytes(path, certificate.Export(X509ContentType.Pfx, "synthetic-only"));
@@ -51,15 +56,25 @@ public sealed class KeyValidityTests
     [TestCase(60, -1, 75)] // The token starts before the certificate.
     [TestCase(60, 24 * 60 - 5, 24 * 60 + 10)] // The token outlives the certificate.
     [TestCase(60, 60, 60)] // An empty token lifetime is invalid.
-    public void UserIssuanceChecksCurrentTimeAndEntireTokenInterval(int currentMinutes, int issueMinutes, int expiryMinutes)
+    public void UserIssuanceChecksCurrentTimeAndEntireTokenInterval(
+        int currentMinutes,
+        int issueMinutes,
+        int expiryMinutes
+    )
     {
         var clock = new SigningTestClock(Start.AddHours(1));
         using var keys = new SigningKeys(options, clock);
         var issuer = new TokenService(options, keys, Mock.Of<IPasswordHasher>(), clock);
         clock.Current = Start.AddMinutes(currentMinutes);
 
-        var error = Business.ThrowsBusiness(() => issuer.Issue(Guid.NewGuid(), Guid.NewGuid(),
-            Start.AddMinutes(issueMinutes), Start.AddMinutes(expiryMinutes)));
+        var error = Business.ThrowsBusiness(() =>
+            issuer.Issue(
+                Guid.NewGuid(),
+                Guid.NewGuid(),
+                Start.AddMinutes(issueMinutes),
+                Start.AddMinutes(expiryMinutes)
+            )
+        );
 
         Assert.That(error.HttpStatus(), Is.EqualTo(503));
         Assert.That(error.Code, Is.EqualTo("DEPENDENCY_UNAVAILABLE"));
@@ -68,16 +83,23 @@ public sealed class KeyValidityTests
     [Test]
     public void WorkloadIssuanceStopsBeforeCertificateExpiresWhenFullLifetimeNoLongerFits()
     {
-        options.WorkloadClients["test-client"] = new() { SecretHash = "synthetic-hash", Scopes = ["identity.validate"] };
+        options.WorkloadClients["test-client"] = new()
+        {
+            SecretHash = "synthetic-hash",
+            Scopes = ["identity.validate"],
+        };
         var passwords = new Mock<IPasswordHasher>();
-        passwords.Setup(p => p.Verify("synthetic-hash", "synthetic-secret")).Returns(true); passwords.Setup(p => p.VerifyWorkload(It.IsAny<string>(), "synthetic-hash", "synthetic-secret")).Returns(true);
+        passwords.Setup(p => p.Verify("synthetic-hash", "synthetic-secret")).Returns(true);
+        passwords.Setup(p => p.VerifyWorkload(It.IsAny<string>(), "synthetic-hash", "synthetic-secret")).Returns(true);
         var clock = new SigningTestClock(Start.AddHours(1));
         using var keys = new SigningKeys(options, clock);
         var issuer = new TokenService(options, keys, passwords.Object, clock);
         clock.Current = Start.AddDays(1).AddMinutes(-5);
 
         Assert.That(keys.CanIssueTokens, Is.False);
-        var error = Business.ThrowsBusiness(() => issuer.Issue("client_credentials", "test-client", "synthetic-secret", "identity.validate"));
+        var error = Business.ThrowsBusiness(() =>
+            issuer.Issue("client_credentials", "test-client", "synthetic-secret", "identity.validate")
+        );
         Assert.That(error.HttpStatus(), Is.EqualTo(503));
     }
 

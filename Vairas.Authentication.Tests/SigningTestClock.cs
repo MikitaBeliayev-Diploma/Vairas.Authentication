@@ -9,13 +9,14 @@ using Moq;
 using NUnit.Framework;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Security;
 using Vairas.Authentication.Configuration.Options;
+using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.Tests;
 
 internal sealed class SigningTestClock(DateTimeOffset current) : TimeProvider
 {
     public DateTimeOffset Current { get; set; } = current;
+
     public override DateTimeOffset GetUtcNow() => Current;
 }

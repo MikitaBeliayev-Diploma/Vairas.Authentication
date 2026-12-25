@@ -8,5 +8,4 @@ using Vairas.Authentication.Middleware;
 
 namespace Vairas.Authentication.Security;
 
-
 public sealed record WorkloadScope(string Scope) : IAuthorizationRequirement;

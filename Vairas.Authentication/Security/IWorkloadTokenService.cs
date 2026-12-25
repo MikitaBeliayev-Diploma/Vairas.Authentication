@@ -8,7 +8,6 @@ using Vairas.Authentication.Configuration;
 
 namespace Vairas.Authentication.Security;
 
-
 public interface IWorkloadTokenService
 {
     WorkloadTokenResponse Issue(string grant, string client, string secret, string scope);

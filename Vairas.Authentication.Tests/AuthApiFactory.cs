@@ -24,7 +24,8 @@ using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.Tests;
 
-public sealed class AuthApiFactory(Dictionary<string, string?> config, FakeOidcHandler oidc) : WebApplicationFactory<Program>
+public sealed class AuthApiFactory(Dictionary<string, string?> config, FakeOidcHandler oidc)
+    : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {

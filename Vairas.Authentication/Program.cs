@@ -3,13 +3,16 @@ using Vairas.Authentication.Middleware;
 using Vairas.Authentication.Security;
 using Vairas.Authentication.Startup;
 
-if (StartupCommands.TryRun(args)) return;
+if (StartupCommands.TryRun(args))
+{
+    return;
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Logging.AddJsonLogging();
-builder.Services
-    .AddAuthenticationOptions(builder.Configuration)
+builder
+    .Services.AddAuthenticationOptions(builder.Configuration)
     .AddJsonSerialization()
     .AddExceptionHandling()
     .AddOpenApiDocument()
@@ -32,7 +35,14 @@ _ = app.Services.GetRequiredService<SigningKeys>();
 
 app.UseMiddleware<CorrelationMiddleware>();
 app.UseExceptionHandler();
-app.UseStatusCodePages(context => ProblemResponses.WriteAsync(context.HttpContext, context.HttpContext.Response.StatusCode, "HTTP_ERROR", "The request could not be processed."));
+app.UseStatusCodePages(context =>
+    ProblemResponses.WriteAsync(
+        context.HttpContext,
+        context.HttpContext.Response.StatusCode,
+        "HTTP_ERROR",
+        "The request could not be processed."
+    )
+);
 app.UseRouting();
 app.UseCors();
 app.UseMiddleware<RequestGuardMiddleware>();

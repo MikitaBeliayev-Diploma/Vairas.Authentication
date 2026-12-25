@@ -16,20 +16,33 @@ public sealed class WorkloadSecretTests
     [Test]
     public void Many_concurrent_token_requests_of_one_workload_are_all_verified()
     {
-        using var hasher = new PasswordHasher(); var hash = hasher.Hash(Secret);
-        var results = new bool[40]; var errors = new List<Exception>();
+        using var hasher = new PasswordHasher();
+        var hash = hasher.Hash(Secret);
+        var results = new bool[40];
+        var errors = new List<Exception>();
         Parallel.For(0, results.Length, new ParallelOptions { MaxDegreeOfParallelism = 20 }, i =>
         {
-            try { results[i] = hasher.VerifyWorkload("mcp-server", hash, Secret); }
-            catch (Exception e) { lock (errors) errors.Add(e); }
+            try
+            {
+                results[i] = hasher.VerifyWorkload("mcp-server", hash, Secret);
+            }
+            catch (Exception e)
+            {
+                lock (errors)
+                {
+                    errors.Add(e);
+                }
+            }
         });
-        Assert.That(errors, Is.Empty); Assert.That(results, Is.All.True);
+        Assert.That(errors, Is.Empty);
+        Assert.That(results, Is.All.True);
     }
 
     [Test]
     public void A_wrong_secret_is_never_remembered_and_a_remembered_one_is_bound_to_client_and_hash()
     {
-        using var hasher = new PasswordHasher(); var hash = hasher.Hash(Secret);
+        using var hasher = new PasswordHasher();
+        var hash = hasher.Hash(Secret);
         Assert.That(hasher.VerifyWorkload("mcp-server", hash, "wrong-secret"), Is.False);
         Assert.That(hasher.VerifyWorkload("mcp-server", hash, "wrong-secret"), Is.False);
         Assert.That(hasher.VerifyWorkload("mcp-server", hash, Secret), Is.True);
@@ -49,11 +62,19 @@ public sealed class WorkloadSecretTests
     public void A_persons_password_is_still_limited_to_the_hashing_slots()
     {
         // The relief is for workload secrets only: concurrent password verifications beyond the slots are refused.
-        using var hasher = new PasswordHasher(); var hash = hasher.Hash(Secret); var refused = 0;
+        using var hasher = new PasswordHasher();
+        var hash = hasher.Hash(Secret);
+        var refused = 0;
         Parallel.For(0, 24, new ParallelOptions { MaxDegreeOfParallelism = 24 }, _ =>
         {
-            try { hasher.Verify(hash, Secret); }
-            catch (TooManyRequestsException) { Interlocked.Increment(ref refused); }
+            try
+            {
+                hasher.Verify(hash, Secret);
+            }
+            catch (TooManyRequestsException)
+            {
+                Interlocked.Increment(ref refused);
+            }
         });
         Assert.That(refused, Is.GreaterThan(0));
     }

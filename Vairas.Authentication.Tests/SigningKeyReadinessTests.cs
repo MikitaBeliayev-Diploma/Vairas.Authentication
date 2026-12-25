@@ -9,8 +9,8 @@ using Moq;
 using NUnit.Framework;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Security;
 using Vairas.Authentication.Configuration.Options;
+using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.Tests;
 
@@ -24,11 +24,13 @@ public sealed class SigningKeyReadinessTests
         await environment.StartAsync();
         var initial = DateTimeOffset.UtcNow;
         var clock = new SigningTestClock(initial);
-        await using var factory = environment.Factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
-        {
-            services.RemoveAll<TimeProvider>();
-            services.AddSingleton<TimeProvider>(clock);
-        }));
+        await using var factory = environment.Factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<TimeProvider>();
+                services.AddSingleton<TimeProvider>(clock);
+            })
+        );
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost:7100") });
 
         using var healthy = await client.GetAsync("/health/ready");
@@ -37,7 +39,11 @@ public sealed class SigningKeyReadinessTests
         {
             clock.Current = instant;
             using var unhealthy = await client.GetAsync("/health/ready");
-            Assert.That(unhealthy.StatusCode, Is.EqualTo(HttpStatusCode.ServiceUnavailable), $"Signing clock: {instant:O}");
+            Assert.That(
+                unhealthy.StatusCode,
+                Is.EqualTo(HttpStatusCode.ServiceUnavailable),
+                $"Signing clock: {instant:O}"
+            );
         }
     }
 }

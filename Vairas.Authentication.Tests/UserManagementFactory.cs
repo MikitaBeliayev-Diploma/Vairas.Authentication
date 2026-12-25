@@ -21,12 +21,15 @@ using UserManagementProgram = UserManagement::Program;
 
 namespace Vairas.Authentication.Tests;
 
-public sealed class UserManagementFactory(string connection, HttpClient authentication, string secret) : WebApplicationFactory<UserManagementProgram>
+public sealed class UserManagementFactory(string connection, HttpClient authentication, string secret)
+    : WebApplicationFactory<UserManagementProgram>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
-        builder.UseContentRoot(Path.GetFullPath(Path.Combine(TestEnvironment.Root, "../Vairas.UserManagement/Vairas.UserManagement")));
+        builder.UseContentRoot(
+            Path.GetFullPath(Path.Combine(TestEnvironment.Root, "../Vairas.UserManagement/Vairas.UserManagement"))
+        );
         builder.ConfigureLogging(l => l.ClearProviders());
         builder.ConfigureTestServices(services =>
         {
@@ -35,19 +38,29 @@ public sealed class UserManagementFactory(string connection, HttpClient authenti
             services.AddDbContext<VairasDbContext>(o => o.UseNpgsql(connection));
             services.Configure<DependencyOptions>(o =>
             {
-                o.AuthBaseUrl = "https://localhost:7100/"; o.TokenEndpoint = "https://localhost:7100/connect/token";
-                o.ClientId = "user-management"; o.ClientSecret = secret;
+                o.AuthBaseUrl = "https://localhost:7100/";
+                o.TokenEndpoint = "https://localhost:7100/connect/token";
+                o.ClientId = "user-management";
+                o.ClientSecret = secret;
             });
             services.Configure<OutboxOptions>(o => o.Enabled = false);
-            services.AddHttpClient("dependencies").ConfigurePrimaryHttpMessageHandler(() => new AuthenticationBridge(authentication));
+            services
+                .AddHttpClient("dependencies")
+                .ConfigurePrimaryHttpMessageHandler(() => new AuthenticationBridge(authentication));
             foreach (var scheme in new[] { "User", "Workload" })
+            {
                 services.PostConfigure<JwtBearerOptions>(scheme, o =>
                 {
-                    o.Authority = "https://localhost:7100"; o.RequireHttpsMetadata = true;
+                    o.Authority = "https://localhost:7100";
+                    o.RequireHttpsMetadata = true;
                     o.MetadataAddress = "https://localhost:7100/.well-known/openid-configuration";
-                    o.ConfigurationManager = new ConfigurationManager<OpenIdConnectConfiguration>(o.MetadataAddress,
-                        new OpenIdConnectConfigurationRetriever(), new HttpDocumentRetriever(authentication) { RequireHttps = true });
+                    o.ConfigurationManager = new ConfigurationManager<OpenIdConnectConfiguration>(
+                        o.MetadataAddress,
+                        new OpenIdConnectConfigurationRetriever(),
+                        new HttpDocumentRetriever(authentication) { RequireHttps = true }
+                    );
                 });
+            }
         });
     }
 }

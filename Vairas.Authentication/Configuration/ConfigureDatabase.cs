@@ -10,8 +10,10 @@ public static class ConfigureDatabase
 {
     public static IServiceCollection AddAuthenticationDatabase(this IServiceCollection services)
     {
-        services.AddDbContext<AuthDbContext>((provider, builder) =>
-            builder.UseNpgsql(provider.GetRequiredService<IOptions<DatabaseOptions>>().Value.Authentication));
+        services.AddDbContext<AuthDbContext>(
+            (provider, builder) =>
+                builder.UseNpgsql(provider.GetRequiredService<IOptions<DatabaseOptions>>().Value.Authentication)
+        );
         services.AddScoped<IAuthStore, AuthStore>();
         services.AddScoped<IDeliveryStore, DeliveryStore>();
         return services;

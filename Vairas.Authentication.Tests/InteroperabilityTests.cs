@@ -31,8 +31,13 @@ public sealed class InteroperabilityTests
         await env.StartAsync();
         var connections = await env.CreateSiblingDatabaseAsync();
         await env.PrepareSiblingDatabaseAsync(connections.Owner);
-        var options = new DbContextOptionsBuilder<VairasDbContext>(); options.UseNpgsql(connections.Owner);
-        await using (var db = new VairasDbContext(options.Options)) await db.Database.MigrateAsync();
+        var options = new DbContextOptionsBuilder<VairasDbContext>();
+        options.UseNpgsql(connections.Owner);
+        await using (var db = new VairasDbContext(options.Options))
+        {
+            await db.Database.MigrateAsync();
+        }
+
         await env.GrantSiblingRuntimeAsync(connections.Owner);
         await using var factory = new UserManagementFactory(connections.Runtime, env.Client, env.WorkloadSecret);
         using var client = factory.CreateClient(new() { BaseAddress = new Uri("https://localhost:5151") });
@@ -40,14 +45,30 @@ public sealed class InteroperabilityTests
         client.DefaultRequestHeaders.Authorization = new("Bearer", pair.AccessToken);
         using var request = new HttpRequestMessage(HttpMethod.Post, "/api/v1/users/me")
         {
-            Content = JsonContent.Create(new { firstName = "Synthetic", lastName = "Learner", emailAddress = (string?)null, phoneNumber = (string?)null })
+            Content = JsonContent.Create(
+                new
+                {
+                    firstName = "Synthetic",
+                    lastName = "Learner",
+                    emailAddress = (string?)null,
+                    phoneNumber = (string?)null,
+                }
+            ),
         };
         request.Headers.Add("Idempotency-Key", Guid.NewGuid().ToString("D"));
         using var created = await client.SendAsync(request);
         Assert.That(created.StatusCode, Is.EqualTo(HttpStatusCode.Created), await created.Content.ReadAsStringAsync());
         using var read = await client.GetAsync("/api/v1/users/me");
         Assert.That(read.StatusCode, Is.EqualTo(HttpStatusCode.OK), await read.Content.ReadAsStringAsync());
-        await env.Call(s => s.RevokeAsync(new UserActor(pair.IdentityId, pair.SessionId), pair.SessionId, Guid.NewGuid(), TestEnvironment.Audit(), default));
+        await env.Call(s =>
+            s.RevokeAsync(
+                new UserActor(pair.IdentityId, pair.SessionId),
+                pair.SessionId,
+                Guid.NewGuid(),
+                TestEnvironment.Audit(),
+                default
+            )
+        );
         using var after = await client.GetAsync("/api/v1/users/me");
         Assert.That(after.StatusCode, Is.EqualTo(HttpStatusCode.Unauthorized), await after.Content.ReadAsStringAsync());
     }

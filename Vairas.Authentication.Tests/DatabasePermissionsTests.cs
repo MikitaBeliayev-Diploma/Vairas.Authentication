@@ -14,16 +14,23 @@ public sealed class DatabasePermissionsTests
         await environment.StartAsync();
         await using var connection = new NpgsqlConnection(environment.RuntimeConnection);
         await connection.OpenAsync();
-        await using var command = new NpgsqlCommand("""
+        await using var command = new NpgsqlCommand(
+            """
             SELECT has_schema_privilege('public','CREATE'),
                    has_database_privilege(current_database(),'CREATE'),
                    has_database_privilege(current_database(),'TEMP'),
                    EXISTS (SELECT 1 FROM pg_tables WHERE schemaname='public'
                            AND pg_has_role(current_user,tableowner,'MEMBER'))
-            """, connection);
+            """,
+            connection
+        );
         await using var reader = await command.ExecuteReaderAsync();
         Assert.That(await reader.ReadAsync(), Is.True);
-        for (var index = 0; index < 4; index++) Assert.That(reader.GetBoolean(index), Is.False, $"Privilege {index}");
+        for (var index = 0; index < 4; index++)
+        {
+            Assert.That(reader.GetBoolean(index), Is.False, $"Privilege {index}");
+        }
+
         using var readiness = await environment.Client.GetAsync("/health/ready");
         Assert.That(readiness.StatusCode, Is.EqualTo(HttpStatusCode.OK));
     }
@@ -45,10 +52,17 @@ public sealed class DatabasePermissionsTests
             "schema-public" => "GRANT CREATE ON SCHEMA public TO PUBLIC",
             "database-create" => $"GRANT CREATE ON DATABASE {database} TO {runtime}",
             "temporary" => $"GRANT TEMP ON DATABASE {database} TO {runtime}",
-            _ => ""
+            _ => "",
         };
-        if (privilege == "owner-membership") await environment.GrantRuntimeOwnerMembershipAsync();
-        else await TestEnvironment.SqlAsync(environment.OwnerConnection, grant);
+        if (privilege == "owner-membership")
+        {
+            await environment.GrantRuntimeOwnerMembershipAsync();
+        }
+        else
+        {
+            await TestEnvironment.SqlAsync(environment.OwnerConnection, grant);
+        }
+
         using var readiness = await environment.Client.GetAsync("/health/ready");
         Assert.That(readiness.StatusCode, Is.EqualTo(HttpStatusCode.ServiceUnavailable));
     }
@@ -62,7 +76,8 @@ public sealed class DatabasePermissionsTests
         var runtime = new NpgsqlConnectionStringBuilder(environment.RuntimeConnection).Username!;
         var owner = new NpgsqlConnectionStringBuilder(environment.OwnerConnection).Username!;
         var grants = (await File.ReadAllTextAsync(Path.Combine(TestEnvironment.Root, "database", "runtime-grants.sql")))
-            .Replace("v_authentication_runtime", runtime).Replace("v_authentication_migration", owner);
+            .Replace("v_authentication_runtime", runtime)
+            .Replace("v_authentication_migration", owner);
 
         var error = Assert.ThrowsAsync<PostgresException>(() => TestEnvironment.SqlAsync(sibling.Owner, grants));
 

@@ -12,15 +12,26 @@ public static class ConfigureRateLimiting
         services.AddRateLimiter(options =>
         {
             foreach (var policy in new[] { "public", "token" })
+            {
                 options.AddPolicy(policy, http =>
                 {
                     var limits = http.RequestServices.GetRequiredService<IOptions<RateLimitOptions>>().Value;
-                    var configured = policy == "token" ? limits.TokenRequestsPerMinute ?? limits.RequestsPerMinute : limits.RequestsPerMinute;
-                    return RateLimitPartition.GetFixedWindowLimiter(http.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
-                    {
-                        PermitLimit = configured ?? (policy == "public" ? 30 : 600), Window = TimeSpan.FromMinutes(1), QueueLimit = 0
-                    });
+                    var configured =
+                        policy == "token"
+                            ? limits.TokenRequestsPerMinute ?? limits.RequestsPerMinute
+                            : limits.RequestsPerMinute;
+                    return RateLimitPartition.GetFixedWindowLimiter(
+                        http.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                        _ => new FixedWindowRateLimiterOptions
+                        {
+                            PermitLimit = configured ?? (policy == "public" ? 30 : 600),
+                            Window = TimeSpan.FromMinutes(1),
+                            QueueLimit = 0,
+                        }
+                    );
                 });
+            }
+
             options.OnRejected = async (context, _) =>
             {
                 context.HttpContext.Response.Headers.RetryAfter = "60";

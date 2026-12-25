@@ -8,7 +8,8 @@ public static class ConfigureHttpClients
     public static IServiceCollection AddIdentityProviderHttpClients(this IServiceCollection services)
     {
         services.AddSingleton<IOidcProvider, OidcProvider>();
-        services.AddHttpClient("oidc", client => client.Timeout = TimeSpan.FromSeconds(10))
+        services
+            .AddHttpClient("oidc", client => client.Timeout = TimeSpan.FromSeconds(10))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
         return services;
     }
