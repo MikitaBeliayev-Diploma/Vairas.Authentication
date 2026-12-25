@@ -35,7 +35,7 @@ public sealed class IdentityController(
         ct.ThrowIfCancellationRequested();
         Response.Headers.CacheControl = "no-store";
         Response.Headers.Pragma = "no-cache";
-        if (request.GrantType == Vairas.Delegation.ReadPreviewDelegation.Grant)
+        if (request.GrantType == Vairas.Authentication.Security.Delegation.ReadPreviewDelegation.Grant)
         {
             HttpContext.Items["Vairas.TokenExchange"] = true;
             var form = await Request.ReadFormAsync(ct);
@@ -96,7 +96,7 @@ public sealed class IdentityController(
             jwks_uri = options.Issuer.TrimEnd('/') + "/.well-known/jwks.json",
             token_endpoint = options.Issuer.TrimEnd('/') + "/connect/token",
             grant_types_supported = options.Delegation.Enabled
-                ? new[] { "client_credentials", Vairas.Delegation.ReadPreviewDelegation.Grant }
+                ? new[] { "client_credentials", Vairas.Authentication.Security.Delegation.ReadPreviewDelegation.Grant }
                 : new[] { "client_credentials" },
             token_endpoint_auth_methods_supported = new[] { "client_secret_post" },
         };

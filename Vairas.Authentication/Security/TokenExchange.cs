@@ -5,7 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
 using Vairas.Authentication.Configuration.Options;
-using Vairas.Delegation;
+using Vairas.Authentication.Security.Delegation;
 
 namespace Vairas.Authentication.Security;
 
@@ -164,7 +164,7 @@ public sealed class TokenExchange(
         }
 
         object actor;
-        Vairas.ConfirmedActions.LessonActionBinding? binding = null;
+        Vairas.Authentication.Security.ConfirmedActions.LessonActionBinding? binding = null;
         if (client == "chat-backend")
         {
             if (ReadPreviewDelegation.Marked(principal))
@@ -177,10 +177,11 @@ public sealed class TokenExchange(
             {
                 try
                 {
-                    binding = JsonSerializer.Deserialize<Vairas.ConfirmedActions.LessonActionBinding>(
-                        lessonAction ?? "",
-                        Vairas.ConfirmedActions.LessonActions.Json
-                    );
+                    binding =
+                        JsonSerializer.Deserialize<Vairas.Authentication.Security.ConfirmedActions.LessonActionBinding>(
+                            lessonAction ?? "",
+                            Vairas.Authentication.Security.ConfirmedActions.LessonActions.Json
+                        );
                 }
                 catch (JsonException)
                 {
@@ -192,7 +193,7 @@ public sealed class TokenExchange(
                     || binding.IdentityId != identity
                     || binding.SessionId != session
                     || binding.SchoolId != school
-                    || Vairas.ConfirmedActions.LessonActions.Scope(binding.Kind) != scope
+                    || Vairas.Authentication.Security.ConfirmedActions.LessonActions.Scope(binding.Kind) != scope
                     || new[]
                     {
                         binding.ConversationId,
@@ -215,7 +216,7 @@ public sealed class TokenExchange(
             {
                 try
                 {
-                    binding = Vairas.ConfirmedActions.LessonActions.Parse(principal, 1);
+                    binding = Vairas.Authentication.Security.ConfirmedActions.LessonActions.Parse(principal, 1);
                 }
                 catch (Exception e)
                     when (e is InvalidOperationException or JsonException or FormatException or KeyNotFoundException)
@@ -226,7 +227,7 @@ public sealed class TokenExchange(
                     owner != "scheduling"
                     || source.Audiences.Count() != 1
                     || binding.SchoolId != school
-                    || Vairas.ConfirmedActions.LessonActions.Scope(binding.Kind) != scope
+                    || Vairas.Authentication.Security.ConfirmedActions.LessonActions.Scope(binding.Kind) != scope
                     || lessonAction is not null
                 )
                 {
@@ -283,7 +284,9 @@ public sealed class TokenExchange(
             new("school_id", school.ToString("D")),
             new(
                 "vairas_delegation",
-                execution ? Vairas.ConfirmedActions.LessonActions.Profile : ReadPreviewDelegation.Profile
+                execution
+                    ? Vairas.Authentication.Security.ConfirmedActions.LessonActions.Profile
+                    : ReadPreviewDelegation.Profile
             ),
             new("scope", string.Join(' ', scopes)),
             new("act", JsonSerializer.Serialize(actor), JsonClaimValueTypes.Json),
@@ -292,8 +295,11 @@ public sealed class TokenExchange(
         {
             claims.Add(
                 new(
-                    Vairas.ConfirmedActions.LessonActions.Claim,
-                    JsonSerializer.Serialize(binding, Vairas.ConfirmedActions.LessonActions.Json),
+                    Vairas.Authentication.Security.ConfirmedActions.LessonActions.Claim,
+                    JsonSerializer.Serialize(
+                        binding,
+                        Vairas.Authentication.Security.ConfirmedActions.LessonActions.Json
+                    ),
                     JsonClaimValueTypes.Json
                 )
             );

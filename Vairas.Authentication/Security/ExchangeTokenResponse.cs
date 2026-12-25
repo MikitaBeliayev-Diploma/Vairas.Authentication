@@ -4,7 +4,7 @@ using System.Text.Json;
 using Microsoft.IdentityModel.Tokens;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
-using Vairas.Delegation;
+using Vairas.Authentication.Security.Delegation;
 
 namespace Vairas.Authentication.Security;
 

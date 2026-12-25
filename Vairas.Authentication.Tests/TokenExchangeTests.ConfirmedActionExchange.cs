@@ -2,7 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 using NUnit.Framework;
 using Vairas.Authentication.Business;
-using Vairas.ConfirmedActions;
+using Vairas.Authentication.Security.ConfirmedActions;
 
 namespace Vairas.Authentication.Tests;
 

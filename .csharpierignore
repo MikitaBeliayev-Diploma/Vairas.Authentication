@@ -14,13 +14,3 @@
 *.config
 *.Config
 *.xml
-
-# Until these copies move to Security/Delegation and Security/ConfirmedActions (next step of the refactoring).
-Vairas.Authentication/Security/DelegatedContext.cs
-Vairas.Authentication/Security/ReadPreviewDelegation.cs
-Vairas.Authentication/Security/LessonAction.cs
-Vairas.Authentication/Security/LessonActionBinding.cs
-Vairas.Authentication/Security/LessonActionReceipt.cs
-Vairas.Authentication/Security/LessonActions.cs
-Vairas.Authentication/Security/LessonAuthorization.cs
-Vairas.Authentication/Security/LessonAuthorizationQuery.cs
