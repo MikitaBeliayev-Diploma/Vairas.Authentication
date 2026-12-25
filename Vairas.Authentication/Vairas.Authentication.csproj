@@ -2,7 +2,7 @@
   <PropertyGroup><UserSecretsId>vairas-authentication-local</UserSecretsId><GenerateDocumentationFile>true</GenerateDocumentationFile><NoWarn>$(NoWarn);1591</NoWarn></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Vairas.Authentication.Business/Vairas.Authentication.Business.csproj" />
-    <ProjectReference Include="../Vairas.Authentication.Persistance/Vairas.Authentication.Persistance.csproj" />
+    <ProjectReference Include="../Vairas.Authentication.Persistence/Vairas.Authentication.Persistence.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" /><PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16"/>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="all" />

@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Domain;
 
-namespace Vairas.Authentication.Persistance;
+namespace Vairas.Authentication.Persistence;
 
 public sealed class DeliveryStore(AuthDbContext db, TimeProvider clock) : IDeliveryStore
 {

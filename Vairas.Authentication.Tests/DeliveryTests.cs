@@ -11,7 +11,7 @@ using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration;
 using Vairas.Authentication.Domain;
 using Vairas.Authentication.Integrations;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 using Vairas.Authentication.Workers;
 
 namespace Vairas.Authentication.Tests;

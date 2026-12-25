@@ -11,7 +11,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'EF tool restore failed.' }
     dotnet build Vairas.Authentication.slnx --no-restore --nologo -c $Configuration
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-    dotnet ef migrations has-pending-model-changes --project Vairas.Authentication.Persistance --startup-project Vairas.Authentication.Persistance --no-build --configuration $Configuration
+    dotnet ef migrations has-pending-model-changes --project Vairas.Authentication.Persistence --startup-project Vairas.Authentication.Persistence --no-build --configuration $Configuration
     if ($LASTEXITCODE -ne 0) { throw 'EF model differs from the migration snapshot.' }
     $run = Join-Path (Get-Location) ('Vairas.Authentication.Tests/TestResults/verification-' + [Guid]::NewGuid().ToString('N'))
     $unitResults = Join-Path $run 'unit'

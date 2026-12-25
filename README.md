@@ -12,7 +12,7 @@ tokens; they never share its database.
 | `Vairas.Authentication` | HTTP API: controllers, `Configuration/Configure*`, token issuing, OIDC, SMTP challenge delivery, workers |
 | `Vairas.Authentication.Business` | Authentication and verified-email services, ports |
 | `Vairas.Authentication.Domain` | Identity, session and credential entities |
-| `Vairas.Authentication.Persistance` | `AuthDbContext`, migrations, stores |
+| `Vairas.Authentication.Persistence` | `AuthDbContext`, migrations, stores |
 | `Vairas.Authentication.Tests` | NUnit tests (PostgreSQL via Testcontainers, token and key lifecycle) |
 
 ## Dependencies

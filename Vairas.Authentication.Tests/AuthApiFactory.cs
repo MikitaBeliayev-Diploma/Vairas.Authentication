@@ -19,7 +19,7 @@ using NUnit.Framework;
 using Testcontainers.PostgreSql;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Domain;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.Tests;

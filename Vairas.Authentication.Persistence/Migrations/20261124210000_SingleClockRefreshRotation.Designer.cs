@@ -5,15 +5,15 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 
 #nullable disable
 
-namespace Vairas.Authentication.Persistance.Migrations
+namespace Vairas.Authentication.Persistence.Migrations
 {
     [DbContext(typeof(AuthDbContext))]
-    [Migration("20261123192439_RecordRevocationOutcomes")]
-    partial class RecordRevocationOutcomes
+    [Migration("20261124210000_SingleClockRefreshRotation")]
+    partial class SingleClockRefreshRotation
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

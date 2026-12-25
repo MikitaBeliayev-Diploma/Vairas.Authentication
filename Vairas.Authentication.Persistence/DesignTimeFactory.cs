@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace Vairas.Authentication.Persistance;
+namespace Vairas.Authentication.Persistence;
 
 public sealed class DesignTimeFactory : IDesignTimeDbContextFactory<AuthDbContext>
 {

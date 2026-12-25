@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Vairas.Authentication.Business;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 using Vairas.Authentication.Security;
 
 namespace Vairas.Authentication.HealthChecks;

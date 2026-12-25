@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace Vairas.Authentication.Persistance.Migrations;
+namespace Vairas.Authentication.Persistence.Migrations;
 
 /// <summary>
 /// Refresh rotation previously stamped consumption/successor/revocation times with the database clock while every other

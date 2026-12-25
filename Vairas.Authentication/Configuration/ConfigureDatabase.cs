@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Vairas.Authentication.Business;
 using Vairas.Authentication.Configuration.Options;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 
 namespace Vairas.Authentication.Configuration;
 

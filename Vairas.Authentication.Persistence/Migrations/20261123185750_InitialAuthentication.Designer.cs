@@ -2,18 +2,21 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using Vairas.Authentication.Persistance;
+using Vairas.Authentication.Persistence;
 
 #nullable disable
 
-namespace Vairas.Authentication.Persistance.Migrations
+namespace Vairas.Authentication.Persistence.Migrations
 {
     [DbContext(typeof(AuthDbContext))]
-    partial class AuthDbContextModelSnapshot : ModelSnapshot
+    [Migration("20261123185750_InitialAuthentication")]
+    partial class InitialAuthentication
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -103,10 +106,6 @@ namespace Vairas.Authentication.Persistance.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("identity_id");
 
-                    b.Property<int>("OutcomeStatus")
-                        .HasColumnType("integer")
-                        .HasColumnName("outcome_status");
-
                     b.Property<DateTimeOffset>("RecordedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("recorded_at");
@@ -122,6 +121,8 @@ namespace Vairas.Authentication.Persistance.Migrations
                     b.HasKey("OperationId");
 
                     b.HasIndex("SourceSessionId", "IdentityId");
+
+                    b.HasIndex("TargetSessionId", "IdentityId");
 
                     b.ToTable("auth_operation", (string)null);
                 });
@@ -533,6 +534,13 @@ namespace Vairas.Authentication.Persistance.Migrations
                     b.HasOne("Vairas.Authentication.Domain.AuthSession", null)
                         .WithMany()
                         .HasForeignKey("SourceSessionId", "IdentityId")
+                        .HasPrincipalKey("SessionId", "IdentityId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Vairas.Authentication.Domain.AuthSession", null)
+                        .WithMany()
+                        .HasForeignKey("TargetSessionId", "IdentityId")
                         .HasPrincipalKey("SessionId", "IdentityId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();

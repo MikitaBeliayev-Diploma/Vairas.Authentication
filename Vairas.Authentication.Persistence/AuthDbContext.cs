@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Vairas.Authentication.Domain;
 
-namespace Vairas.Authentication.Persistance;
+namespace Vairas.Authentication.Persistence;
 
 public sealed class AuthDbContext(DbContextOptions<AuthDbContext> options) : DbContext(options)
 {

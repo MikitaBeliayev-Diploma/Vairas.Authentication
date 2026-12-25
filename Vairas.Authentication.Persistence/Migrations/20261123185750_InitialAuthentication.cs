@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore.Migrations;
 
-namespace Vairas.Authentication.Persistance.Migrations;
+namespace Vairas.Authentication.Persistence.Migrations;
 
 public partial class InitialAuthentication : Migration
 {
