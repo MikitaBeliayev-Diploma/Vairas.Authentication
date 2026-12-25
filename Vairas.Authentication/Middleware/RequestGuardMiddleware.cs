@@ -1,6 +1,3 @@
-using System.Net;
-using Vairas.Authentication.Configuration.Options;
-
 namespace Vairas.Authentication.Middleware;
 
 /// <summary>Rejects plain-HTTP requests from non-loopback callers and cross-origin auth POSTs from unlisted browser origins.</summary>
@@ -13,19 +10,29 @@ public sealed class RequestGuardMiddleware(RequestDelegate next, AuthOptions aut
             && (http.Connection.RemoteIpAddress is null || !IPAddress.IsLoopback(http.Connection.RemoteIpAddress))
         )
         {
-            await ProblemResponses.WriteAsync(http, 403, "TLS_REQUIRED", "HTTPS is required.");
+            await http.WriteProblemAsync(
+                StatusCodes.Status403Forbidden,
+                ApiErrorCodes.TlsRequired,
+                ApiConstants.TlsRequiredTitle
+            );
             return;
         }
+
         if (
-            http.Request.Method == "POST"
-            && http.Request.Path.StartsWithSegments("/api/v1/auth")
-            && http.Request.Headers.TryGetValue("Origin", out var origin)
+            HttpMethods.IsPost(http.Request.Method)
+            && http.Request.Path.StartsWithSegments(ApiConstants.PublicAuthPathPrefix)
+            && http.Request.Headers.TryGetValue(ApiConstants.OriginHeader, out var origin)
             && !auth.BrowserOrigins.Contains(origin.ToString(), StringComparer.Ordinal)
         )
         {
-            await ProblemResponses.WriteAsync(http, 403, "ORIGIN_NOT_ALLOWED", "The browser origin is not permitted.");
+            await http.WriteProblemAsync(
+                StatusCodes.Status403Forbidden,
+                ApiErrorCodes.OriginNotAllowed,
+                ApiConstants.OriginNotAllowedTitle
+            );
             return;
         }
+
         await next(http);
     }
 }

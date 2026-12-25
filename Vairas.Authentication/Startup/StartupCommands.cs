@@ -1,14 +1,17 @@
-using Vairas.Authentication.Security;
-
 namespace Vairas.Authentication.Startup;
 
 /// <summary>Local operator commands that run instead of the web host.</summary>
 public static class StartupCommands
 {
-    /// <summary>`hash-secret`: reads a workload secret from stdin (never from arguments) and prints its Argon2id hash.</summary>
+    private const string HashSecretCommand = "hash-secret";
+
+    /// <summary>
+    /// <c>hash-secret</c>: reads a workload secret from standard input (never from the arguments, which other
+    /// processes can see) and prints its Argon2id hash.
+    /// </summary>
     public static bool TryRun(string[] args)
     {
-        if (args is not ["hash-secret"])
+        if (args is not [HashSecretCommand])
         {
             return false;
         }

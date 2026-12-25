@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Options;
-
 namespace Vairas.Authentication.Configuration.Options;
 
 public sealed class AuthOptionsValidator : IValidateOptions<AuthOptions>

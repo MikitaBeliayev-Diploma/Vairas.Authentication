@@ -1,32 +1,16 @@
-using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Middleware;
-using Vairas.Authentication.Security;
-using Vairas.Authentication.Startup;
-
 if (StartupCommands.TryRun(args))
 {
     return;
 }
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Logging.AddJsonLogging();
-builder
-    .Services.AddAuthenticationOptions(builder.Configuration)
-    .AddJsonSerialization()
-    .AddExceptionHandling()
-    .AddOpenApiDocument()
-    .AddAuthenticationServices()
-    .AddSecretProtection()
-    .AddAuthenticationDatabase()
-    .AddIdentityProviderHttpClients()
-    .AddChallengeDelivery()
-    .AddBearerAuthentication()
-    .AddWorkloadAuthorization()
-    .AddBrowserCors()
-    .AddPerAddressRateLimiting()
-    .AddServiceHealthChecks()
-    .AddServiceTelemetry(builder.Configuration);
+
+var connectionString = builder.Configuration.GetConnectionString(ConfigurationConstants.ConnectionStringName)
+    ?? throw new InvalidOperationException(
+        $"Connection string '{ConfigurationConstants.ConnectionStringName}' is not configured."
+    );
+builder.Services.AddBusiness().AddPersistence(connectionString).AddApi(builder.Configuration);
 
 var app = builder.Build();
 
@@ -36,11 +20,10 @@ _ = app.Services.GetRequiredService<SigningKeys>();
 app.UseMiddleware<CorrelationMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages(context =>
-    ProblemResponses.WriteAsync(
-        context.HttpContext,
+    context.HttpContext.WriteProblemAsync(
         context.HttpContext.Response.StatusCode,
-        "HTTP_ERROR",
-        "The request could not be processed."
+        ApiErrorCodes.HttpError,
+        ApiConstants.RequestNotProcessedTitle
     )
 );
 app.UseRouting();

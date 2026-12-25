@@ -1,7 +1,9 @@
 <Solution>
   <Project Path="Vairas.Authentication/Vairas.Authentication.csproj" />
   <Project Path="Vairas.Authentication.Business/Vairas.Authentication.Business.csproj" />
+  <Project Path="Vairas.Authentication.Business.Tests/Vairas.Authentication.Business.Tests.csproj" />
   <Project Path="Vairas.Authentication.Domain/Vairas.Authentication.Domain.csproj" />
+  <Project Path="Vairas.Authentication.Domain.Tests/Vairas.Authentication.Domain.Tests.csproj" />
   <Project Path="Vairas.Authentication.Persistence/Vairas.Authentication.Persistence.csproj" />
   <Project Path="Vairas.Authentication.Tests/Vairas.Authentication.Tests.csproj" />
 </Solution>

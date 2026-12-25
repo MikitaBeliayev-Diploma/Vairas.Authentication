@@ -1,7 +1,3 @@
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.OpenApi;
-using Vairas.Authentication.Configuration.Options;
-
 namespace Vairas.Authentication.Configuration;
 
 public sealed class ApiDocumentTransformer(AuthOptions settings) : IOpenApiDocumentTransformer
