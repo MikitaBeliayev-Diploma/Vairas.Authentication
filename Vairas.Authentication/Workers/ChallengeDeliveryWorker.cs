@@ -1,53 +1,68 @@
-using System.Diagnostics;
-using System.Diagnostics.Metrics;
-using System.Text.Json;
-using Vairas.Authentication.Business;
-using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Configuration.Options;
-
 namespace Vairas.Authentication.Workers;
 
-public sealed class ChallengeDeliveryWorker(IServiceScopeFactory scopes, SmtpOptions options, ILogger<ChallengeDeliveryWorker> logger) : BackgroundService
+/// <summary>Sends the queued letters one at a time. Several instances may run; each letter is leased to one.</summary>
+public sealed class ChallengeDeliveryWorker(
+    IServiceScopeFactory scopes,
+    SmtpOptions options,
+    ILogger<ChallengeDeliveryWorker> logger
+) : BackgroundService
 {
-    private static readonly Meter Meter = new("Vairas.Authentication");
-    private static readonly Counter<long> Deliveries = Meter.CreateCounter<long>("auth.challenge.deliveries");
-    private static readonly ActivitySource Activities = new("Vairas.Authentication");
+    private static readonly TimeSpan IdleDelay = TimeSpan.FromSeconds(1);
+    private static readonly TimeSpan FailureDelay = TimeSpan.FromSeconds(5);
+    private static readonly Meter Meter = new(TelemetryConstants.SourceName);
+    private static readonly Counter<long> Deliveries = Meter.CreateCounter<long>(TelemetryConstants.DeliveriesCounter);
+    private static readonly ActivitySource Activities = new(TelemetryConstants.SourceName);
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        if (!options.WorkerEnabled) return;
+        if (!options.WorkerEnabled)
+        {
+            return;
+        }
+
         while (!stoppingToken.IsCancellationRequested)
         {
             try
             {
-                using var scope = scopes.CreateScope();
-                var store = scope.ServiceProvider.GetRequiredService<IDeliveryStore>();
-                var item = await store.ClaimAsync(stoppingToken);
-                if (item is null) { await Task.Delay(TimeSpan.FromSeconds(1), stoppingToken); continue; }
-                using var activity = Activities.StartActivity("DeliverChallenge");
-                activity?.SetTag("delivery.id", item.DeliveryId);
-                DeliveryResult result;
-                try
+                if (!await DeliverNextAsync(stoppingToken))
                 {
-                    if (!await store.IsCurrentAsync(item.ChallengeId, stoppingToken)) result = new("Superseded");
-                    else
-                    {
-                        var payload = scope.ServiceProvider.GetRequiredService<ISecretProtector>().Unprotect("mail", item.ProtectedPayload!);
-                        var mail = JsonSerializer.Deserialize<ChallengeMail>(payload) ?? throw new JsonException();
-                        result = await scope.ServiceProvider.GetRequiredService<IChallengeSender>().SendAsync(mail, stoppingToken);
-                    }
+                    await Task.Delay(IdleDelay, stoppingToken);
                 }
-                catch (Exception ex) when (ex is BusinessException or JsonException) { result = new("Failed", "PAYLOAD_UNAVAILABLE"); }
-                await store.CompleteAsync(item.DeliveryId, item.LeaseId!.Value, result, stoppingToken);
-                Deliveries.Add(1, new KeyValuePair<string, object?>("status", result.Status));
-                logger.LogInformation("Challenge delivery {DeliveryId} completed with {DeliveryStatus} and {ErrorCode}", item.DeliveryId, result.Status, result.ErrorCode);
             }
-            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
-            catch (Exception)
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
-                // Do not log provider exception text: it may contain addresses or SMTP transcript material.
-                logger.LogError("Challenge worker could not complete its iteration.");
-                await Task.Delay(TimeSpan.FromSeconds(5), stoppingToken);
+                break;
+            }
+            catch (Exception exception)
+            {
+                logger.LogError(exception, "Challenge worker could not complete its iteration.");
+                await Task.Delay(FailureDelay, stoppingToken);
             }
         }
+    }
+
+    /// <returns>False when the queue had nothing that is due.</returns>
+    private async Task<bool> DeliverNextAsync(CancellationToken ct)
+    {
+        using var scope = scopes.CreateScope();
+        var deliveries = scope.ServiceProvider.GetRequiredService<IChallengeDeliveryService>();
+        var delivery = await deliveries.ClaimAsync(ct);
+        if (delivery is null)
+        {
+            return false;
+        }
+
+        using var activity = Activities.StartActivity(TelemetryConstants.DeliverChallengeActivity);
+        activity?.SetTag(TelemetryConstants.DeliveryIdTag, delivery.DeliveryId);
+        var attempt = await deliveries.SendAsync(delivery, ct);
+        await deliveries.CompleteAsync(delivery.DeliveryId, delivery.LeaseId, attempt, ct);
+        Deliveries.Add(1, new KeyValuePair<string, object?>(TelemetryConstants.StatusTag, attempt.Outcome.ToString()));
+        logger.LogInformation(
+            "Challenge delivery {DeliveryId} completed with {DeliveryStatus} and {ErrorCode}",
+            delivery.DeliveryId,
+            attempt.Outcome,
+            attempt.ErrorCode
+        );
+        return true;
     }
 }

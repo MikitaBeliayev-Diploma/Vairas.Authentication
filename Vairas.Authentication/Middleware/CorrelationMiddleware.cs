@@ -1,30 +1,57 @@
-using System.Text.RegularExpressions;
-using Vairas.Authentication.Business;
-
 namespace Vairas.Authentication.Middleware;
 
-public sealed partial class CorrelationMiddleware(RequestDelegate next, ILogger<CorrelationMiddleware> logger)
+public sealed class CorrelationMiddleware(RequestDelegate next, ILogger<CorrelationMiddleware> logger)
 {
-    private const string Key = "Vairas.CorrelationId";
-    private const string AuditKey = "Vairas.SecurityCorrelationId";
-    [GeneratedRegex("^[A-Za-z0-9._:/-]{1,128}$", RegexOptions.CultureInvariant)]
-    private static partial Regex SafeId();
-    public static string GetId(HttpContext http) => http.Items[Key]?.ToString() ?? http.TraceIdentifier;
-    public static AuditContext Audit(HttpContext http) => new((Guid)http.Items[AuditKey]!);
+    public const string ItemKey = "Vairas.CorrelationId";
+    private const string AuditItemKey = "Vairas.SecurityCorrelationId";
+    private const int MaxLength = 128;
+
+    public static string GetId(HttpContext http)
+    {
+        return http.Items[ItemKey]?.ToString() ?? http.TraceIdentifier;
+    }
+
+    /// <summary>The identifier the security events of this request are written with; always a GUID.</summary>
+    public static AuditContext GetAuditContext(HttpContext http)
+    {
+        return new((Guid)http.Items[AuditItemKey]!);
+    }
+
     public async Task InvokeAsync(HttpContext http)
     {
-        var supplied = http.Request.Headers["X-Correlation-ID"].ToString();
-        var id = SafeId().IsMatch(supplied) ? supplied : Guid.NewGuid().ToString("D");
-        var audit = Guid.TryParse(id, out var parsed) && parsed != Guid.Empty ? parsed : Guid.NewGuid();
-        http.Items[Key] = id; http.Items[AuditKey] = audit;
-        http.Response.Headers["X-Correlation-ID"] = id;
-        using var scope = logger.BeginScope(new Dictionary<string, object> { ["CorrelationId"] = id, ["SecurityCorrelationId"] = audit });
-        if (http.Request.Path.StartsWithSegments("/api/v1/auth") || http.Request.Path == "/connect/token")
+        var supplied = http.Request.Headers[ApiConstants.CorrelationIdHeader].ToString();
+        var id = IsSafe(supplied) ? supplied : Guid.NewGuid().ToString("D");
+        // The audit log stores a GUID. A caller's value is used when it is one; otherwise the events of this
+        // request get an identifier of their own.
+        var auditId = Guid.TryParse(id, out var parsed) && parsed != Guid.Empty ? parsed : Guid.NewGuid();
+        http.Items[ItemKey] = id;
+        http.Items[AuditItemKey] = auditId;
+        http.Response.Headers[ApiConstants.CorrelationIdHeader] = id;
+        using var scope = logger.BeginScope(
+            new Dictionary<string, object> { ["CorrelationId"] = id, ["SecurityCorrelationId"] = auditId }
+        );
+        if (
+            http.Request.Path.StartsWithSegments(ApiConstants.PublicAuthPathPrefix)
+            || http.Request.Path == ApiConstants.TokenPath
+        )
         {
-            http.Response.Headers.CacheControl = "no-store";
-            http.Response.Headers.Pragma = "no-cache";
+            http.Response.Headers.CacheControl = ApiConstants.NoStore;
+            http.Response.Headers.Pragma = ApiConstants.NoCache;
         }
+
         await next(http);
-        logger.LogInformation("{Method} {Path} completed with {StatusCode}", http.Request.Method, http.Request.Path.Value, http.Response.StatusCode);
+        logger.LogInformation(
+            "{Method} {Path} completed with {StatusCode}",
+            http.Request.Method,
+            http.Request.Path.Value,
+            http.Response.StatusCode
+        );
+    }
+
+    /// <summary>A caller's identifier is echoed and logged, so only a short value of harmless characters is kept.</summary>
+    private static bool IsSafe(string value)
+    {
+        return value.Length is > 0 and <= MaxLength
+            && value.All(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or ':' or '/' or '-');
     }
 }

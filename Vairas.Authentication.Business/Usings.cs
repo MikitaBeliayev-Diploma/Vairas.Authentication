@@ -1,0 +1,17 @@
+global using System.Net.Mail;
+global using System.Security.Cryptography;
+global using System.Text;
+global using System.Text.Json;
+global using System.Text.Json.Serialization;
+global using Microsoft.Extensions.DependencyInjection;
+global using Vairas.Authentication.Business.Commands;
+global using Vairas.Authentication.Business.Constants;
+global using Vairas.Authentication.Business.Dtos;
+global using Vairas.Authentication.Business.Interfaces;
+global using Vairas.Authentication.Business.Mappings;
+global using Vairas.Authentication.Business.Models;
+global using Vairas.Authentication.Business.Services;
+global using Vairas.Authentication.Domain.Constants;
+global using Vairas.Authentication.Domain.Entities;
+global using Vairas.Authentication.Domain.Exceptions;
+global using Vairas.Authentication.Domain.Metadata;

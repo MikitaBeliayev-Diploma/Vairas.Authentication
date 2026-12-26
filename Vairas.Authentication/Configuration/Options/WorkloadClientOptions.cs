@@ -1,5 +1,4 @@
 namespace Vairas.Authentication.Configuration.Options;
-
 
 public sealed class WorkloadClientOptions
 {

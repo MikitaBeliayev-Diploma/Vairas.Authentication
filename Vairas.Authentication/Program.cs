@@ -1,29 +1,21 @@
-using Vairas.Authentication.Configuration;
-using Vairas.Authentication.Middleware;
-using Vairas.Authentication.Security;
-using Vairas.Authentication.Startup;
-
-if (StartupCommands.TryRun(args)) return;
+if (StartupCommands.TryRun(args))
+{
+    return;
+}
 
 var builder = WebApplication.CreateBuilder(args);
-
 builder.Logging.AddJsonLogging();
-builder.Services
-    .AddAuthenticationOptions(builder.Configuration)
-    .AddJsonSerialization()
-    .AddExceptionHandling()
-    .AddOpenApiDocument()
-    .AddAuthenticationServices()
-    .AddSecretProtection()
-    .AddAuthenticationDatabase()
-    .AddIdentityProviderHttpClients()
-    .AddChallengeDelivery()
-    .AddBearerAuthentication()
-    .AddWorkloadAuthorization()
-    .AddBrowserCors()
-    .AddPerAddressRateLimiting()
-    .AddServiceHealthChecks()
-    .AddServiceTelemetry(builder.Configuration);
+
+// A missing or blank connection string stops the service at startup, not at the first query.
+var connectionString = builder.Configuration.GetConnectionString(ConfigurationConstants.ConnectionStringName);
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        $"Connection string '{ConfigurationConstants.ConnectionStringName}' is not configured."
+    );
+}
+
+builder.Services.AddBusiness().AddPersistence(connectionString).AddApi(builder.Configuration);
 
 var app = builder.Build();
 
@@ -32,7 +24,13 @@ _ = app.Services.GetRequiredService<SigningKeys>();
 
 app.UseMiddleware<CorrelationMiddleware>();
 app.UseExceptionHandler();
-app.UseStatusCodePages(context => ProblemResponses.WriteAsync(context.HttpContext, context.HttpContext.Response.StatusCode, "HTTP_ERROR", "The request could not be processed."));
+app.UseStatusCodePages(context =>
+    context.HttpContext.WriteProblemAsync(
+        context.HttpContext.Response.StatusCode,
+        ApiErrorCodes.HttpError,
+        ApiConstants.RequestNotProcessedTitle
+    )
+);
 app.UseRouting();
 app.UseCors();
 app.UseMiddleware<RequestGuardMiddleware>();
