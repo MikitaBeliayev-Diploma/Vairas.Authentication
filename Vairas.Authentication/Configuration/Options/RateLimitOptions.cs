@@ -10,4 +10,7 @@ public sealed class RateLimitOptions
     /// (an assistant message needs about four exchanges), so this is higher than the limit of the public endpoints.
     /// </summary>
     public int? TokenRequestsPerMinute { get; set; }
+
+    /// <summary>Addresses of the proxies whose X-Forwarded-For header names the caller the budget belongs to.</summary>
+    public string[] TrustedProxies { get; set; } = [];
 }

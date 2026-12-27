@@ -22,6 +22,7 @@ var app = builder.Build();
 // Fail fast: the signing keys are loaded and verified before the first request.
 _ = app.Services.GetRequiredService<SigningKeys>();
 
+app.UseForwardedHeaders();
 app.UseMiddleware<CorrelationMiddleware>();
 app.UseExceptionHandler();
 app.UseStatusCodePages(context =>

@@ -22,6 +22,7 @@ public static class DependencyInjection
             .AddBearerAuthentication()
             .AddWorkloadAuthorization()
             .AddBrowserCors()
+            .AddTrustedProxies()
             .AddPerAddressRateLimiting()
             .AddServiceHealthChecks()
             .AddServiceTelemetry(configuration);

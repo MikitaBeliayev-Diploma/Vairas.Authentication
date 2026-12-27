@@ -40,7 +40,8 @@ Options are bound and validated at startup (`Configuration/OptionsConfiguration.
 | `Protection` | absolute `KeyRingPath`; certificate for key encryption on non-Windows hosts |
 | `Smtp` | host, port, `Security`, sender, HTTPS `ChallengePage`; unencrypted SMTP only for loopback in Development/Testing |
 | `RateLimits:RequestsPerMinute` | optional override of the per-address budget |
-| `RateLimits:TokenRequestsPerMinute` | per-address budget of the workload token endpoint (default 600); an assistant message needs about four exchanges. A verified workload secret is remembered for ten minutes, so token requests do not queue on the password hash |
+| `RateLimits:TrustedProxies` | addresses whose `X-Forwarded-For` names the caller; loopback by default, where the gateway runs in every deployment. Without it all users behind the gateway share one budget |
+| `RateLimits:TokenRequestsPerMinute` | per-address budget of the workload token endpoint (default 600); an assistant message needs about four exchanges. A verified workload secret is remembered for ten minutes, and workloads verified at the same moment wait up to three seconds for a hashing slot instead of being refused |
 
 Hash a workload secret without placing it on the command line:
 `'<32-256 characters>' | dotnet run --project Vairas.Authentication -- hash-secret`

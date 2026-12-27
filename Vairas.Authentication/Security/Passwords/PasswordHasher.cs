@@ -7,6 +7,9 @@ public sealed class PasswordHasher : IPasswordHasher, IDisposable
 
     // Successful workload verifications: (client, stored hash) -> keyed digest of the secret and its expiry.
     private static readonly TimeSpan WorkloadMemory = TimeSpan.FromMinutes(10);
+
+    // Shorter than the five seconds after which the calling services give up.
+    private static readonly TimeSpan WorkloadWait = TimeSpan.FromSeconds(3);
     private readonly byte[] workloadKey = RandomNumberGenerator.GetBytes(32);
     private readonly ConcurrentDictionary<
         (string Client, string Hash),
@@ -44,7 +47,12 @@ public sealed class PasswordHasher : IPasswordHasher, IDisposable
 
     public bool Verify(string hash, string password)
     {
-        if (!slots.Wait(0))
+        return Verify(hash, password, TimeSpan.Zero);
+    }
+
+    private bool Verify(string hash, string password, TimeSpan wait)
+    {
+        if (!slots.Wait(wait))
         {
             throw new TooManyRequestsException();
         }
@@ -72,7 +80,8 @@ public sealed class PasswordHasher : IPasswordHasher, IDisposable
     /// Every assistant request exchanges several tokens, each presenting the workload secret. Running the memory-hard
     /// hash for each of them let two concurrent requests exhaust the hashing slots and refuse the third (429).
     /// A correct secret is therefore remembered for ten minutes as a keyed digest; a wrong secret is never
-    /// remembered and always pays the full hash.
+    /// remembered and always pays the full hash. When the memory of several workloads runs out together, they wait
+    /// for a slot: a refusal here would fail the user's request in the calling service.
     /// </summary>
     public bool VerifyWorkload(string client, string hash, string secret)
     {
@@ -96,7 +105,7 @@ public sealed class PasswordHasher : IPasswordHasher, IDisposable
                 return true;
             }
 
-            if (!Verify(hash, secret))
+            if (!Verify(hash, secret, WorkloadWait))
             {
                 return false;
             }
