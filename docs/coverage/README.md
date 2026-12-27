@@ -1,18 +1,18 @@
 # Vairas.Authentication — code coverage
 
-**Line coverage 86.74 %** (1361/1569 executable lines), branch coverage 64.99 % — threshold 70 % **met**. Generated 2026-11-25.
+**Line coverage 92.48 %** (3075/3325 executable lines), branch coverage 71.97 % — threshold 70 % **met**. Generated 2026-12-27.
 
 | Assembly | Line % | Lines | Branch % |
 |---|---:|---:|---:|
-| Vairas.Authentication | 84.52 | 863/1021 | 57.04 |
-| Vairas.Authentication.Business | 94.63 | 335/354 | 93.43 |
-| Vairas.Authentication.Domain | 100.0 | 1/1 | 100.0 |
-| Vairas.Authentication.Persistance | 83.94 | 162/193 | 54.76 |
+| Vairas.Authentication | 89.03 | 1916/2152 | 63.66 |
+| Vairas.Authentication.Business | 99.31 | 724/729 | 98.83 |
+| Vairas.Authentication.Domain | 100.0 | 88/88 | 97.83 |
+| Vairas.Authentication.Persistence | 97.47 | 347/356 | 50.0 |
 
 ## How it was measured
 
 - Tool: coverlet (`XPlat Code Coverage`) driven by `Backend/local/coverage.py`; settings `Vairas.Authentication/coverage.runsettings` (migrations and test assemblies excluded).
-- Test projects: `Vairas.Authentication.Tests`; line hits of all test projects of the service are merged (maximum per line), so shared code is never counted twice.
+- Test projects: `Vairas.Authentication.Business.Tests`, `Vairas.Authentication.Domain.Tests`, `Vairas.Authentication.Tests`; line hits of all test projects of the service are merged (maximum per line), so shared code is never counted twice.
 - Filter: `TestCategory!=Broker`. Broker tests need the Service Bus emulator and are executed (and passed) separately by `local/test_all.py`.
 - The numbers are measured line coverage, not a statement about functional completeness; acceptance status is tracked in `Verification/ba-traceability.md` of the project workspace.
 
@@ -31,11 +31,11 @@ py -3 local/coverage.py --services Vairas.Authentication --filter "TestCategory!
 
 | File | Line % | Lines |
 |---|---:|---:|
-| `Vairas.Authentication.Business/ForbiddenException.cs` | 0.0 | 0/1 |
-| `Vairas.Authentication.Business/UnprocessableEntityException.cs` | 0.0 | 0/1 |
-| `Vairas.Authentication.Business/VerifiedEmailService.cs` | 0.0 | 0/10 |
-| `Controllers/VerifiedEmailController.cs` | 0.0 | 0/2 |
-| `Vairas.Authentication.Persistance/DesignTimeFactory.cs` | 0.0 | 0/5 |
-| `Vairas.Authentication.Persistance/PersistenceFailureException.cs` | 0.0 | 0/1 |
-| `Vairas.Authentication.Persistance/DatabaseExceptionTranslator.cs` | 10.71 | 3/28 |
-| `Security/ReadPreviewDelegation.cs` | 26.25 | 21/80 |
+| `Controllers/VerifiedEmail/VerifiedEmailController.cs` | 0.0 | 0/4 |
+| `Mappings/VerifiedEmailMappings.cs` | 0.0 | 0/3 |
+| `Vairas.Authentication.Business/Interfaces/IPasswordHasher.cs` | 0.0 | 0/3 |
+| `Vairas.Authentication.Persistence/DataAccess/AuthDbContextFactory.cs` | 0.0 | 0/7 |
+| `Security/Delegation/ReadPreviewDelegation.cs` | 26.51 | 22/83 |
+| `Startup/StartupCommands.cs` | 41.67 | 5/12 |
+| `Security/ConfirmedActions/LessonActions.cs` | 54.1 | 33/61 |
+| `Middleware/ApiExceptionHandler.cs` | 72.73 | 40/55 |
