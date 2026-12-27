@@ -1,134 +1,102 @@
 {
   "service": "Vairas.Authentication",
-  "generated": "2026-11-25",
+  "generated": "2026-12-27",
   "tool": "coverlet (XPlat Code Coverage) via Backend/local/coverage.py",
   "filter": "TestCategory!=Broker (broker tests need the Service Bus emulator and run in local/test_all.py)",
   "threshold": 70,
   "thresholdMet": true,
   "total": {
-    "lines": 1569,
-    "covered": 1361,
-    "branches": 1231,
-    "branchesCovered": 800,
-    "linePercent": 86.74,
-    "branchPercent": 64.99
+    "lines": 3325,
+    "covered": 3075,
+    "branches": 1263,
+    "branchesCovered": 909,
+    "linePercent": 92.48,
+    "branchPercent": 71.97
   },
   "assemblies": {
     "Vairas.Authentication": {
-      "lines": 1021,
-      "covered": 863,
-      "branches": 873,
-      "branchesCovered": 498,
-      "linePercent": 84.52,
-      "branchPercent": 57.04
+      "lines": 2152,
+      "covered": 1916,
+      "branches": 955,
+      "branchesCovered": 608,
+      "linePercent": 89.03,
+      "branchPercent": 63.66
     },
     "Vairas.Authentication.Business": {
-      "lines": 354,
-      "covered": 335,
-      "branches": 274,
-      "branchesCovered": 256,
-      "linePercent": 94.63,
-      "branchPercent": 93.43
+      "lines": 729,
+      "covered": 724,
+      "branches": 256,
+      "branchesCovered": 253,
+      "linePercent": 99.31,
+      "branchPercent": 98.83
     },
     "Vairas.Authentication.Domain": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
+      "lines": 88,
+      "covered": 88,
+      "branches": 46,
+      "branchesCovered": 45,
       "linePercent": 100.0,
-      "branchPercent": 100.0
+      "branchPercent": 97.83
     },
-    "Vairas.Authentication.Persistance": {
-      "lines": 193,
-      "covered": 162,
-      "branches": 84,
-      "branchesCovered": 46,
-      "linePercent": 83.94,
-      "branchPercent": 54.76
+    "Vairas.Authentication.Persistence": {
+      "lines": 356,
+      "covered": 347,
+      "branches": 6,
+      "branchesCovered": 3,
+      "linePercent": 97.47,
+      "branchPercent": 50.0
     }
   },
   "files": {
-    "Vairas.Authentication.Business/ForbiddenException.cs": {
-      "lines": 1,
+    "Controllers/VerifiedEmail/VerifiedEmailController.cs": {
+      "lines": 4,
       "covered": 0,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 0.0,
       "branchPercent": 100.0
     },
-    "Vairas.Authentication.Business/UnprocessableEntityException.cs": {
-      "lines": 1,
+    "Mappings/VerifiedEmailMappings.cs": {
+      "lines": 3,
       "covered": 0,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 0.0,
       "branchPercent": 100.0
     },
-    "Vairas.Authentication.Business/VerifiedEmailService.cs": {
-      "lines": 10,
+    "Vairas.Authentication.Business/Interfaces/IPasswordHasher.cs": {
+      "lines": 3,
+      "covered": 0,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 0.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/DataAccess/AuthDbContextFactory.cs": {
+      "lines": 7,
       "covered": 0,
       "branches": 2,
       "branchesCovered": 0,
       "linePercent": 0.0,
       "branchPercent": 0.0
     },
-    "Controllers/VerifiedEmailController.cs": {
-      "lines": 2,
-      "covered": 0,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Persistance/DesignTimeFactory.cs": {
-      "lines": 5,
-      "covered": 0,
-      "branches": 2,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 0.0
-    },
-    "Vairas.Authentication.Persistance/PersistenceFailureException.cs": {
-      "lines": 1,
-      "covered": 0,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 0.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Persistance/DatabaseExceptionTranslator.cs": {
-      "lines": 28,
-      "covered": 3,
-      "branches": 34,
-      "branchesCovered": 0,
-      "linePercent": 10.71,
-      "branchPercent": 0.0
-    },
-    "Security/ReadPreviewDelegation.cs": {
-      "lines": 80,
-      "covered": 21,
-      "branches": 142,
-      "branchesCovered": 25,
-      "linePercent": 26.25,
-      "branchPercent": 17.61
-    },
-    "Vairas.Authentication.Business/AuthErrors.cs": {
-      "lines": 11,
-      "covered": 4,
-      "branches": 14,
-      "branchesCovered": 0,
-      "linePercent": 36.36,
-      "branchPercent": 0.0
+    "Security/Delegation/ReadPreviewDelegation.cs": {
+      "lines": 83,
+      "covered": 22,
+      "branches": 156,
+      "branchesCovered": 27,
+      "linePercent": 26.51,
+      "branchPercent": 17.31
     },
     "Startup/StartupCommands.cs": {
-      "lines": 10,
-      "covered": 4,
+      "lines": 12,
+      "covered": 5,
       "branches": 14,
       "branchesCovered": 4,
-      "linePercent": 40.0,
+      "linePercent": 41.67,
       "branchPercent": 28.57
     },
-    "Security/LessonActions.cs": {
+    "Security/ConfirmedActions/LessonActions.cs": {
       "lines": 61,
       "covered": 33,
       "branches": 88,
@@ -137,286 +105,206 @@
       "branchPercent": 26.14
     },
     "Middleware/ApiExceptionHandler.cs": {
-      "lines": 32,
-      "covered": 18,
-      "branches": 46,
-      "branchesCovered": 13,
-      "linePercent": 56.25,
-      "branchPercent": 28.26
+      "lines": 55,
+      "covered": 40,
+      "branches": 20,
+      "branchesCovered": 14,
+      "linePercent": 72.73,
+      "branchPercent": 70.0
     },
-    "Controllers/IdentityController.cs": {
-      "lines": 22,
-      "covered": 15,
+    "Integrations/OidcEndpointGuard.cs": {
+      "lines": 15,
+      "covered": 11,
+      "branches": 18,
+      "branchesCovered": 7,
+      "linePercent": 73.33,
+      "branchPercent": 38.89
+    },
+    "Configuration/DataProtectionConfiguration.cs": {
+      "lines": 32,
+      "covered": 24,
+      "branches": 4,
+      "branchesCovered": 1,
+      "linePercent": 75.0,
+      "branchPercent": 25.0
+    },
+    "HealthChecks/KeyMaterialHealthCheck.cs": {
+      "lines": 13,
+      "covered": 10,
       "branches": 6,
-      "branchesCovered": 2,
-      "linePercent": 68.18,
-      "branchPercent": 33.33
+      "branchesCovered": 6,
+      "linePercent": 76.92,
+      "branchPercent": 100.0
     },
     "Configuration/Options/AuthOptionsValidator.cs": {
-      "lines": 26,
-      "covered": 19,
+      "lines": 71,
+      "covered": 55,
       "branches": 78,
       "branchesCovered": 45,
-      "linePercent": 73.08,
+      "linePercent": 77.46,
       "branchPercent": 57.69
     },
     "Configuration/Options/SmtpOptionsValidator.cs": {
-      "lines": 13,
-      "covered": 10,
-      "branches": 38,
-      "branchesCovered": 25,
-      "linePercent": 76.92,
-      "branchPercent": 65.79
+      "lines": 27,
+      "covered": 21,
+      "branches": 30,
+      "branchesCovered": 19,
+      "linePercent": 77.78,
+      "branchPercent": 63.33
     },
-    "Controllers/AuthenticationController.cs": {
-      "lines": 31,
-      "covered": 24,
-      "branches": 8,
-      "branchesCovered": 3,
-      "linePercent": 77.42,
-      "branchPercent": 37.5
-    },
-    "Workers/ChallengeDeliveryWorker.cs": {
-      "lines": 36,
-      "covered": 30,
-      "branches": 14,
-      "branchesCovered": 11,
-      "linePercent": 83.33,
-      "branchPercent": 78.57
-    },
-    "Configuration/ConfigureRateLimiting.cs": {
-      "lines": 20,
-      "covered": 17,
-      "branches": 6,
-      "branchesCovered": 6,
-      "linePercent": 85.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureDataProtection.cs": {
-      "lines": 15,
-      "covered": 13,
+    "Program.cs": {
+      "lines": 33,
+      "covered": 26,
       "branches": 4,
-      "branchesCovered": 1,
-      "linePercent": 86.67,
-      "branchPercent": 25.0
+      "branchesCovered": 3,
+      "linePercent": 78.79,
+      "branchPercent": 75.0
     },
-    "Integrations/OidcProvider.cs": {
-      "lines": 87,
-      "covered": 78,
-      "branches": 46,
-      "branchesCovered": 28,
-      "linePercent": 89.66,
-      "branchPercent": 60.87
-    },
-    "Security/PasswordHasher.cs": {
-      "lines": 16,
-      "covered": 15,
+    "Configuration/TelemetryConfiguration.cs": {
+      "lines": 29,
+      "covered": 23,
       "branches": 4,
       "branchesCovered": 2,
+      "linePercent": 79.31,
+      "branchPercent": 50.0
+    },
+    "Configuration/RateLimitingConfiguration.cs": {
+      "lines": 41,
+      "covered": 34,
+      "branches": 10,
+      "branchesCovered": 8,
+      "linePercent": 82.93,
+      "branchPercent": 80.0
+    },
+    "Integrations/OidcProvider.cs": {
+      "lines": 161,
+      "covered": 142,
+      "branches": 26,
+      "branchesCovered": 19,
+      "linePercent": 88.2,
+      "branchPercent": 73.08
+    },
+    "Configuration/AuthenticationConfiguration.cs": {
+      "lines": 69,
+      "covered": 61,
+      "branches": 16,
+      "branchesCovered": 12,
+      "linePercent": 88.41,
+      "branchPercent": 75.0
+    },
+    "Workers/ChallengeDeliveryWorker.cs": {
+      "lines": 52,
+      "covered": 46,
+      "branches": 12,
+      "branchesCovered": 11,
+      "linePercent": 88.46,
+      "branchPercent": 91.67
+    },
+    "Security/Tokens/SigningKeys.cs": {
+      "lines": 81,
+      "covered": 75,
+      "branches": 25,
+      "branchesCovered": 20,
+      "linePercent": 92.59,
+      "branchPercent": 80.0
+    },
+    "Security/Passwords/PasswordHasher.cs": {
+      "lines": 68,
+      "covered": 63,
+      "branches": 14,
+      "branchesCovered": 13,
+      "linePercent": 92.65,
+      "branchPercent": 92.86
+    },
+    "Security/Tokens/DelegationChainRules.cs": {
+      "lines": 69,
+      "covered": 64,
+      "branches": 48,
+      "branchesCovered": 46,
+      "linePercent": 92.75,
+      "branchPercent": 95.83
+    },
+    "Vairas.Authentication.Persistence/UnitOfWork.cs": {
+      "lines": 32,
+      "covered": 30,
+      "branches": 2,
+      "branchesCovered": 1,
       "linePercent": 93.75,
       "branchPercent": 50.0
     },
-    "HealthChecks/DatabaseReadiness.cs": {
-      "lines": 19,
-      "covered": 18,
+    "Integrations/SmtpChallengeSender.cs": {
+      "lines": 65,
+      "covered": 61,
       "branches": 10,
       "branchesCovered": 7,
-      "linePercent": 94.74,
+      "linePercent": 93.85,
       "branchPercent": 70.0
     },
-    "Security/TokenService.cs": {
-      "lines": 27,
-      "covered": 26,
-      "branches": 30,
-      "branchesCovered": 21,
-      "linePercent": 96.3,
-      "branchPercent": 70.0
+    "Utils/ExceptionExtensions.cs": {
+      "lines": 59,
+      "covered": 57,
+      "branches": 52,
+      "branchesCovered": 50,
+      "linePercent": 96.61,
+      "branchPercent": 96.15
     },
-    "Configuration/ConfigureAuthentication.cs": {
-      "lines": 35,
-      "covered": 34,
-      "branches": 16,
-      "branchesCovered": 12,
-      "linePercent": 97.14,
-      "branchPercent": 75.0
+    "Controllers/Identity/IdentityController.cs": {
+      "lines": 60,
+      "covered": 58,
+      "branches": 8,
+      "branchesCovered": 5,
+      "linePercent": 96.67,
+      "branchPercent": 62.5
     },
-    "Security/TokenExchange.cs": {
-      "lines": 65,
-      "covered": 64,
-      "branches": 136,
-      "branchesCovered": 112,
-      "linePercent": 98.46,
-      "branchPercent": 82.35
+    "Security/Tokens/TokenExchange.cs": {
+      "lines": 138,
+      "covered": 134,
+      "branches": 96,
+      "branchesCovered": 81,
+      "linePercent": 97.1,
+      "branchPercent": 84.38
     },
-    "Vairas.Authentication.Business/AuthenticationService.cs": {
-      "lines": 299,
-      "covered": 299,
-      "branches": 216,
-      "branchesCovered": 214,
-      "linePercent": 100.0,
-      "branchPercent": 99.07
-    },
-    "Vairas.Authentication.Business/AuthPolicy.cs": {
-      "lines": 22,
-      "covered": 22,
+    "Vairas.Authentication.Business/Services/AccountChallengeService.cs": {
+      "lines": 91,
+      "covered": 89,
       "branches": 38,
-      "branchesCovered": 38,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/BadRequestException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/BusinessException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/ConflictException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/Decision.cs": {
-      "lines": 3,
-      "covered": 3,
-      "branches": 4,
-      "branchesCovered": 4,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/NotFoundException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/ServiceUnavailableException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/TooManyRequestsException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Vairas.Authentication.Business/UnauthorizedException.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Program.cs": {
-      "lines": 34,
-      "covered": 34,
-      "branches": 2,
-      "branchesCovered": 1,
-      "linePercent": 100.0,
-      "branchPercent": 50.0
-    },
-    "Security/AccountThrottle.cs": {
-      "lines": 19,
-      "covered": 19,
-      "branches": 12,
-      "branchesCovered": 12,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Security/ActorClaims.cs": {
-      "lines": 1,
-      "covered": 1,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Security/SecretProtector.cs": {
-      "lines": 5,
-      "covered": 5,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Security/SigningKeys.cs": {
-      "lines": 43,
-      "covered": 43,
-      "branches": 25,
-      "branchesCovered": 20,
-      "linePercent": 100.0,
-      "branchPercent": 80.0
-    },
-    "Security/WorkloadScopeHandler.cs": {
-      "lines": 5,
-      "covered": 5,
-      "branches": 2,
-      "branchesCovered": 2,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Middleware/CorrelationMiddleware.cs": {
-      "lines": 17,
-      "covered": 17,
-      "branches": 14,
-      "branchesCovered": 10,
-      "linePercent": 100.0,
-      "branchPercent": 71.43
-    },
-    "Middleware/ProblemResponses.cs": {
-      "lines": 8,
-      "covered": 8,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Middleware/RequestGuardMiddleware.cs": {
-      "lines": 12,
-      "covered": 12,
-      "branches": 14,
-      "branchesCovered": 13,
-      "linePercent": 100.0,
-      "branchPercent": 92.86
-    },
-    "Integrations/SmtpChallengeSender.cs": {
-      "lines": 29,
-      "covered": 29,
-      "branches": 14,
-      "branchesCovered": 11,
-      "linePercent": 100.0,
-      "branchPercent": 78.57
+      "branchesCovered": 36,
+      "linePercent": 97.8,
+      "branchPercent": 94.74
     },
     "Configuration/ApiDocumentTransformer.cs": {
-      "lines": 69,
-      "covered": 69,
+      "lines": 164,
+      "covered": 164,
       "branches": 82,
       "branchesCovered": 76,
       "linePercent": 100.0,
       "branchPercent": 92.68
     },
-    "Configuration/ConfigureAuthorization.cs": {
+    "Configuration/AuthorizationConfiguration.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/ChallengeDeliveryConfiguration.cs": {
+      "lines": 5,
+      "covered": 5,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/CorsConfiguration.cs": {
+      "lines": 20,
+      "covered": 20,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Configuration/CredentialServicesConfiguration.cs": {
       "lines": 11,
       "covered": 11,
       "branches": 0,
@@ -424,47 +312,23 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureChallengeDelivery.cs": {
-      "lines": 5,
-      "covered": 5,
+    "Configuration/ExceptionHandlingConfiguration.cs": {
+      "lines": 23,
+      "covered": 23,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureCors.cs": {
-      "lines": 10,
-      "covered": 10,
-      "branches": 2,
-      "branchesCovered": 2,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureDatabase.cs": {
-      "lines": 7,
-      "covered": 7,
+    "Configuration/HealthChecksConfiguration.cs": {
+      "lines": 32,
+      "covered": 32,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureDependencyInjection.cs": {
-      "lines": 14,
-      "covered": 14,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureExceptionHandling.cs": {
-      "lines": 13,
-      "covered": 13,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureHealthChecks.cs": {
+    "Configuration/HttpClientsConfiguration.cs": {
       "lines": 9,
       "covered": 9,
       "branches": 0,
@@ -472,23 +336,15 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureHttpClients.cs": {
-      "lines": 6,
-      "covered": 6,
+    "Configuration/JsonSerializationConfiguration.cs": {
+      "lines": 13,
+      "covered": 13,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureJsonSerialization.cs": {
-      "lines": 11,
-      "covered": 11,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureLogging.cs": {
+    "Configuration/LoggingConfiguration.cs": {
       "lines": 5,
       "covered": 5,
       "branches": 0,
@@ -496,57 +352,33 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/ConfigureOpenApi.cs": {
-      "lines": 6,
-      "covered": 6,
-      "branches": 4,
-      "branchesCovered": 3,
-      "linePercent": 100.0,
-      "branchPercent": 75.0
-    },
-    "Configuration/ConfigureOptions.cs": {
-      "lines": 15,
-      "covered": 15,
-      "branches": 0,
-      "branchesCovered": 0,
-      "linePercent": 100.0,
-      "branchPercent": 100.0
-    },
-    "Configuration/ConfigureTelemetry.cs": {
-      "lines": 15,
-      "covered": 15,
-      "branches": 4,
+    "Configuration/OpenApiConfiguration.cs": {
+      "lines": 10,
+      "covered": 10,
+      "branches": 2,
       "branchesCovered": 2,
       "linePercent": 100.0,
-      "branchPercent": 50.0
+      "branchPercent": 100.0
     },
     "Configuration/Options/AuthOptions.cs": {
-      "lines": 42,
-      "covered": 42,
+      "lines": 52,
+      "covered": 52,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Configuration/Options/DatabaseOptionsValidator.cs": {
-      "lines": 3,
-      "covered": 3,
-      "branches": 2,
-      "branchesCovered": 1,
-      "linePercent": 100.0,
-      "branchPercent": 50.0
-    },
     "Configuration/Options/DelegationOptions.cs": {
-      "lines": 5,
-      "covered": 5,
+      "lines": 8,
+      "covered": 8,
       "branches": 0,
       "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
     "Configuration/Options/HttpsUrl.cs": {
-      "lines": 1,
-      "covered": 1,
+      "lines": 6,
+      "covered": 6,
       "branches": 6,
       "branchesCovered": 3,
       "linePercent": 100.0,
@@ -561,14 +393,22 @@
       "branchPercent": 100.0
     },
     "Configuration/Options/ProtectionOptionsValidator.cs": {
-      "lines": 3,
-      "covered": 3,
+      "lines": 5,
+      "covered": 5,
       "branches": 4,
       "branchesCovered": 2,
       "linePercent": 100.0,
       "branchPercent": 50.0
     },
-    "Vairas.Authentication.Domain/Identity.cs": {
+    "Configuration/OptionsConfiguration.cs": {
+      "lines": 25,
+      "covered": 25,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Constants/IntegrationConstants.cs": {
       "lines": 1,
       "covered": 1,
       "branches": 0,
@@ -576,29 +416,613 @@
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.Authentication.Persistance/AuthDbContext.cs": {
-      "lines": 72,
-      "covered": 72,
-      "branches": 16,
-      "branchesCovered": 16,
+    "Constants/SecurityConstants.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.Authentication.Persistance/AuthStore.cs": {
-      "lines": 44,
-      "covered": 44,
+    "Controllers/Authentication/AuthenticationController.cs": {
+      "lines": 54,
+      "covered": 54,
       "branches": 8,
       "branchesCovered": 8,
       "linePercent": 100.0,
       "branchPercent": 100.0
     },
-    "Vairas.Authentication.Persistance/DeliveryStore.cs": {
-      "lines": 43,
-      "covered": 43,
-      "branches": 24,
-      "branchesCovered": 22,
+    "Controllers/VairasApiBaseController.cs": {
+      "lines": 2,
+      "covered": 2,
+      "branches": 0,
+      "branchesCovered": 0,
       "linePercent": 100.0,
-      "branchPercent": 91.67
+      "branchPercent": 100.0
+    },
+    "DependencyInjection.cs": {
+      "lines": 17,
+      "covered": 17,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Integrations/OidcDocumentRetriever.cs": {
+      "lines": 7,
+      "covered": 7,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/ChallengeMappings.cs": {
+      "lines": 14,
+      "covered": 14,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/CredentialMappings.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/OidcMappings.cs": {
+      "lines": 17,
+      "covered": 17,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/SessionMappings.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Mappings/TokenMappings.cs": {
+      "lines": 16,
+      "covered": 16,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Middleware/CorrelationMiddleware.cs": {
+      "lines": 36,
+      "covered": 36,
+      "branches": 28,
+      "branchesCovered": 15,
+      "linePercent": 100.0,
+      "branchPercent": 53.57
+    },
+    "Middleware/RequestGuardMiddleware.cs": {
+      "lines": 27,
+      "covered": 27,
+      "branches": 14,
+      "branchesCovered": 13,
+      "linePercent": 100.0,
+      "branchPercent": 92.86
+    },
+    "Security/Actors/ActorClaims.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Authorization/WorkloadScopeHandler.cs": {
+      "lines": 8,
+      "covered": 8,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Passwords/AccountThrottle.cs": {
+      "lines": 27,
+      "covered": 27,
+      "branches": 12,
+      "branchesCovered": 12,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Protection/SecretProtector.cs": {
+      "lines": 17,
+      "covered": 17,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Tokens/ScopeList.cs": {
+      "lines": 7,
+      "covered": 7,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Tokens/SubjectTokenReader.cs": {
+      "lines": 52,
+      "covered": 52,
+      "branches": 14,
+      "branchesCovered": 9,
+      "linePercent": 100.0,
+      "branchPercent": 64.29
+    },
+    "Security/Tokens/TokenExchangeException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Security/Tokens/TokenService.cs": {
+      "lines": 81,
+      "covered": 81,
+      "branches": 30,
+      "branchesCovered": 29,
+      "linePercent": 100.0,
+      "branchPercent": 96.67
+    },
+    "Utils/HttpContextExtensions.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Utils/OidcCookie.cs": {
+      "lines": 14,
+      "covered": 14,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Constants/AuthLifetimes.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Constants/DeliveryLimits.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Constants/LockKeys.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/DependencyInjection.cs": {
+      "lines": 11,
+      "covered": 11,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Mappings/ChallengeDeliveryMappings.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 6,
+      "branchesCovered": 6,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Mappings/SecurityEventMappings.cs": {
+      "lines": 12,
+      "covered": 12,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Models/RefreshRotation.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/AuthenticationService.cs": {
+      "lines": 197,
+      "covered": 197,
+      "branches": 72,
+      "branchesCovered": 72,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/ChallengeDeliveryService.cs": {
+      "lines": 55,
+      "covered": 55,
+      "branches": 20,
+      "branchesCovered": 20,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/ChallengeIssuanceService.cs": {
+      "lines": 52,
+      "covered": 52,
+      "branches": 12,
+      "branchesCovered": 12,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/CredentialValidator.cs": {
+      "lines": 33,
+      "covered": 33,
+      "branches": 32,
+      "branchesCovered": 32,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/DatabaseClock.cs": {
+      "lines": 4,
+      "covered": 4,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/OidcSignInService.cs": {
+      "lines": 145,
+      "covered": 145,
+      "branches": 46,
+      "branchesCovered": 46,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/OpaqueSecret.cs": {
+      "lines": 14,
+      "covered": 14,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/OperationFingerprint.cs": {
+      "lines": 3,
+      "covered": 3,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/SessionLifecycleService.cs": {
+      "lines": 47,
+      "covered": 47,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Business/Services/VerifiedEmailService.cs": {
+      "lines": 21,
+      "covered": 21,
+      "branches": 20,
+      "branchesCovered": 19,
+      "linePercent": 100.0,
+      "branchPercent": 95.0
+    },
+    "Vairas.Authentication.Domain/Entities/AccountChallenge.cs": {
+      "lines": 14,
+      "covered": 14,
+      "branches": 14,
+      "branchesCovered": 14,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/AuthOperation.cs": {
+      "lines": 4,
+      "covered": 4,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/AuthSession.cs": {
+      "lines": 11,
+      "covered": 11,
+      "branches": 16,
+      "branchesCovered": 16,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/ChallengeDelivery.cs": {
+      "lines": 28,
+      "covered": 28,
+      "branches": 4,
+      "branchesCovered": 3,
+      "linePercent": 100.0,
+      "branchPercent": 75.0
+    },
+    "Vairas.Authentication.Domain/Entities/Identity.cs": {
+      "lines": 9,
+      "covered": 9,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/OidcRequest.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/PasswordCredential.cs": {
+      "lines": 4,
+      "covered": 4,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Entities/RefreshToken.cs": {
+      "lines": 3,
+      "covered": 3,
+      "branches": 4,
+      "branchesCovered": 4,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/BadRequestException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/ConflictException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/ForbiddenException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/NotFoundException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/ServiceUnavailableException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/TooManyRequestsException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/UnauthorizedException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/UnprocessableEntityException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Domain/Exceptions/VairasBaseException.cs": {
+      "lines": 1,
+      "covered": 1,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/DataAccess/AuthDbContext.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 2,
+      "branchesCovered": 2,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/DependencyInjection.cs": {
+      "lines": 12,
+      "covered": 12,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/AccountChallengeEntityTypeConfiguration.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/AuthOperationEntityTypeConfiguration.cs": {
+      "lines": 11,
+      "covered": 11,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/AuthSessionEntityTypeConfiguration.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/ChallengeDeliveryEntityTypeConfiguration.cs": {
+      "lines": 13,
+      "covered": 13,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/ExternalIdentityEntityTypeConfiguration.cs": {
+      "lines": 9,
+      "covered": 9,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/IdentityEntityTypeConfiguration.cs": {
+      "lines": 13,
+      "covered": 13,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/OidcRequestEntityTypeConfiguration.cs": {
+      "lines": 18,
+      "covered": 18,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/PasswordCredentialEntityTypeConfiguration.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/RefreshTokenEntityTypeConfiguration.cs": {
+      "lines": 24,
+      "covered": 24,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/EntityTypeConfigurations/SecurityEventEntityTypeConfiguration.cs": {
+      "lines": 15,
+      "covered": 15,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/AccountChallengeRepository.cs": {
+      "lines": 19,
+      "covered": 19,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/AuthOperationRepository.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/DeliveryQueueRepository.cs": {
+      "lines": 55,
+      "covered": 55,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/IdentityRepository.cs": {
+      "lines": 21,
+      "covered": 21,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/OidcRequestRepository.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/SecurityEventRepository.cs": {
+      "lines": 3,
+      "covered": 3,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/Repositories/SessionRepository.cs": {
+      "lines": 29,
+      "covered": 29,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
+    },
+    "Vairas.Authentication.Persistence/UnitOfWorkTransaction.cs": {
+      "lines": 6,
+      "covered": 6,
+      "branches": 0,
+      "branchesCovered": 0,
+      "linePercent": 100.0,
+      "branchPercent": 100.0
     }
   }
 }
