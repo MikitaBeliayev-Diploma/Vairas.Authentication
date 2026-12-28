@@ -22,6 +22,7 @@ global using Microsoft.AspNetCore.Cors.Infrastructure;
 global using Microsoft.AspNetCore.DataProtection;
 global using Microsoft.AspNetCore.Diagnostics;
 global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+global using Microsoft.AspNetCore.HttpOverrides;
 global using Microsoft.AspNetCore.Mvc;
 global using Microsoft.AspNetCore.OpenApi;
 global using Microsoft.AspNetCore.RateLimiting;

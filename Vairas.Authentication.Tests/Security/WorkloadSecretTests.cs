@@ -35,6 +35,41 @@ public sealed class WorkloadSecretTests
     }
 
     [Test]
+    public void Different_workloads_verified_at_the_same_moment_wait_for_a_slot()
+    {
+        using var hasher = new PasswordHasher();
+        var hash = hasher.Hash(Secret);
+        var results = new bool[9];
+        using var start = new Barrier(results.Length);
+        var threads = Enumerable
+            .Range(0, results.Length)
+            .Select(i => new Thread(() =>
+            {
+                start.SignalAndWait();
+                try
+                {
+                    results[i] = hasher.VerifyWorkload("workload-" + i, hash, Secret);
+                }
+                catch (TooManyRequestsException)
+                {
+                    // The entry stays false and fails the assertion below.
+                }
+            }))
+            .ToArray();
+        foreach (var thread in threads)
+        {
+            thread.Start();
+        }
+
+        foreach (var thread in threads)
+        {
+            thread.Join();
+        }
+
+        Assert.That(results, Is.All.True);
+    }
+
+    [Test]
     public void A_wrong_secret_is_never_remembered_and_a_remembered_one_is_bound_to_client_and_hash()
     {
         using var hasher = new PasswordHasher();
